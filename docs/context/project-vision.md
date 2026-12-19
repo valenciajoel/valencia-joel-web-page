@@ -17,7 +17,9 @@ Joel, confíe en él por los casos reales y le escriba por WhatsApp.
 - Frase: "Conecto negocio, personas y tecnología."
 
 ## Tono
-Cercano, directo y honesto. Sin humo: cada caso muestra su estado real. Sin anglicismos ni jerga cuando hay una palabra común.
+Serio y cálido, sin humor. Siempre de **vos**. Cercano, directo y honesto. Sin humo: cada caso muestra su estado real. Sin anglicismos ni jerga cuando hay una palabra común.
+
+Eje de la voz de Joel: **no quedarse atrás y seguir avanzando**. Con sistemas y automatizaciones, una sola persona puede sostener lo que antes llevaba un equipo. Usarlo en los textos clave (hero, sobre mí, cierre) sin prometer resultados.
 
 ## Conversión
 CTA principal: WhatsApp ("Pedir un diagnóstico"). Secundario: email. LinkedIn y CV en el pie.
