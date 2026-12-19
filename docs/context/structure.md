@@ -1,25 +1,19 @@
-# Technical Structure: Screaming Architecture (Portfolio)
+# Estructura del código
 
-## 🏗️ Folder Philosophy
-Following the **Scope Rule** and **Screaming Architecture**:
-- `src/features/*`: Business functionality (Hero, Projects, Skills, Contact).
-- `src/components/*`: Global/Reusable UI components (Shared by 2+ features).
-- `src/lib/*`: Core logic (GSAP configs, Lenis setup, Metadata).
-- `src/actions/*`: Server actions for messaging (Email/WhatsApp).
+```
+src/
+├── content/profile.ts        # Fuente de verdad: nombre, rol, contacto, helpers de WhatsApp/mail
+├── layouts/BaseLayout.astro  # <head>, SEO, header, footer, revelado al hacer scroll
+├── components/ui/            # Compartido por 2+ features: Section, Button, SiteHeader, SiteFooter
+├── features/
+│   ├── hero/  pains/  method/  about/  toolkit/  contact/
+│   ├── services/ (Services.astro + data.ts)
+│   ├── cases/    (Cases.astro + data.ts)
+│   └── cv/       (Resume.astro + data.ts)
+├── pages/        # index, cv, 404: solo componen features
+└── styles/global.css         # Tailwind 4 + tokens de diseño (@theme)
+```
 
-## 🗺️ Data Architecture (Architect-First)
-- **Source of Truth:** Content files in `src/data/` (JSON/Markdown) to separate content from presentation.
-- **Domain Modeling:** Define Types in `@/types/portfolio.d.ts` (Project, Experience, Skill).
-
-## ⚡ Server & Client Boundaries
-- **Server Components (Default):** SEO-heavy sections (Hero, About, Projects).
-- **Client Components (Interactive):** Navigation Bar (for GSAP/Lenis), Project Hover-effects, Contact Forms.
-- **Data Fetching:** Static Generation (SSG) for high performance (Next.js 15).
-
-## 📨 Mutation & Effects
-- **Communication Action:** `src/actions/send-contact.ts` (Server-side validation with Zod).
-- **GSAP Context:** Centrally managed in `src/lib/animations/gsap-context.tsx` to handle window Resize and Cleanups.
-
-## 📦 Dynamic Performance
-- **Image Optimization:** Next.js `<Image />` with `priority` for Hero and proper sizing (WebP).
-- **Streaming:** Use `loading.tsx` for section transitions if necessary (Suspense boundaries).
+- Todo es estático (`output: "static"`). Sitemap con `@astrojs/sitemap`.
+- Para cambiar textos, editar los `data.ts` o `profile.ts`, no los componentes.
+- Alias `@/` → `src/`.

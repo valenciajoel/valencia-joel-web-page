@@ -1,0 +1,26 @@
+---
+import { profile, whatsappUrl } from '@/content/profile';
+const links = [
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#metodo', label: 'Cómo trabajo' },
+  { href: '/#casos', label: 'Casos' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
+  { href: '/cv', label: 'CV' },
+];
+---
+<header class="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8" aria-label="Principal">
+    <a href="/" class="font-display text-lg font-semibold">
+      {profile.name}<span class="text-brand">.</span>
+    </a>
+    <ul class="hidden items-center gap-7 text-sm text-ink-soft md:flex">
+      {links.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
+    </ul>
+    <a
+      href={whatsappUrl()}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand"
+    >Hablemos</a>
+  </nav>
+</header>

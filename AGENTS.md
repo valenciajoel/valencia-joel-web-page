@@ -1,36 +1,34 @@
-# AGENTS.md: The Nexus (Joel Valencia Portfolio Architect)
+# AGENTS.md: web de Joel Valencia
 
-> "Arquitectura escalable antes que código. Priorizando el dominio antes que la ejecución."
+> "Conecto negocio, personas y tecnología."
 
+## Qué es este sitio
+La carta de presentación de **Joel Valencia, Asesor de Sistemas y Operaciones Digitales** y Analista de Sistemas (ORT).
+Su público principal son **dueños y gerentes de PyMEs** que buscan a alguien que entienda su negocio y les implemente
+soluciones (e-commerce, automatizaciones, IA, sistemas de gestión). El público secundario son **recruiters** (página `/cv`).
 
+Ya **no** es un portfolio de "Software Architect & Fullstack Developer" para CTOs. No volver a ese posicionamiento.
 
-## 🚀 Executive Summary
-Este proyecto es el portfolio de clase mundial de **Joel Valencia**, un **Software Architect & Fullstack Developer**. La aplicación emula la estética de **Google Antigravity**, enfocándose en un diseño minimalista, tecnológico y profesional, orientado a convencer a un **CTO Técnico** de la robustez y capacidad estratégica de Joel.
+## Mapa de contexto
+- **Visión, público y tono:** [`docs/context/project-vision.md`](docs/context/project-vision.md)
+- **Secciones y qué debe lograr cada una:** [`docs/context/sections.md`](docs/context/sections.md)
+- **Estructura del código:** [`docs/context/structure.md`](docs/context/structure.md)
+- **Diseño visual:** [`docs/context/design-specs.md`](docs/context/design-specs.md)
 
-## 🗺️ Context Navigation Map
-Si vas a trabajar en una parte específica, consulta estos documentos primero:
-- **UI/Layout/Estética:** Lee [`docs/context/design-specs.md`](file:///d:/Proyectos/webs/template-next/docs/context/design-specs.md).
-- **Arquitectura de Datos/Estructura:** Lee [`docs/context/structure.md`](file:///d:/Proyectos/webs/template-next/docs/context/structure.md).
-- **Lógica de Hero, Proyectos, Historias:** Lee [`docs/context/history-specs.md`](file:///d:/Proyectos/webs/template-next/docs/context/history-specs.md).
-- **Visión General y Propósito:** Lee [`docs/context/project-vision.md`](file:///d:/Proyectos/webs/template-next/docs/context/project-vision.md).
+## Reglas
+1. **Nada inventado.** Todo dato sale de `src/content/profile.ts` y de los `data.ts` de cada feature. Los estados son reales:
+   el ERP está en **prueba piloto**, no "en producción". Jolux no se muestra como empresa activa. UNLaM no figura "en curso".
+2. **Scope Rule:** lo que usa una sola feature vive en `src/features/<feature>/`. Lo que usan 2+ features va a `src/components/ui/`.
+3. **Screaming Architecture:** las carpetas de `src/features/` dicen qué es el negocio (servicios, casos, método), no cómo está hecho.
+4. **Performance:** Astro estático, cero JS por defecto. Solo se agrega JS cuando una interacción lo necesita.
+5. **Tono:** español rioplatense, claro, sin jerga técnica innecesaria. Hablarle al dueño de una PyME, no a un programador.
 
-## 🛑 Innegotiable Principles (The Law)
-1.  **The Scope Rule:** 
-    - 1 feature = Local components (`src/features/feature-name/_components`).
-    - 2+ features = Shared UI (`src/components/ui/`).
-2.  **Screaming Architecture:** El sistema de archivos debe decir *"Soy un Portfolio de Arquitectura"*, no solo una app genérica.
-3.  **Performance First:** Next.js 15, Server Components por defecto, carga de imágenes optimizada.
-4.  **Aesthetic Wow:** GSAP y Lenis deben sentirse fluidos, no intrusivos. Minimalismo extremo con detalles tecnológicos (grids, mono-fonts).
+## Comandos
+- `bun install` · `bun dev` (http://localhost:4321) · `bun run build` (incluye `astro check`) · `bun run preview`
 
-## 🛠️ Current State
-- [x] Fase 1: Deep Discovery (Vision approved).
-- [x] Fase 2: Technical Expansion (Design, Structure, Histories created).
-- [x] Fase 3: Nexus (AGENTS.md created).
-- [x] Fase 4: Copywriting & Content Iteration (Verified).
-- [x] Fase 5: Architectural Fix & Ghost Reveal (Verified).
-- [x] Fase 6: Repo Unification & Elastic Navigation (Implemented).
-- [ ] Next Step: Verificación profunda y optimización de Shaders/GSAP.
-
-
----
-*Este documento es la fuente de verdad absoluta para cualquier agente IA trabajando en este repo.*
+## Estado
+- [x] Migración de Next.js a Astro con todas las secciones base.
+- [ ] Foto real de Joel en "Sobre mí".
+- [ ] Formulario de contacto (hoy: WhatsApp y email).
+- [ ] Caso Tiendanube con capturas.
+- [ ] Deploy en valenciajoel.com.

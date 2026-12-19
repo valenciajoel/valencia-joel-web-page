@@ -1,0 +1,39 @@
+---
+import Section from '@/components/ui/Section.astro';
+import { CASES } from './data';
+const statusStyle = {
+  'En uso': 'bg-brand text-paper',
+  'Prueba piloto': 'bg-accent text-ink',
+  'Proyecto cerrado': 'bg-ink text-paper',
+} as const;
+---
+<Section
+  id="casos"
+  eyebrow="Casos reales"
+  title="Lo que ya hice, contado sin humo"
+  intro="Cada caso dice en qué estado está hoy. Si algo está en prueba, lo vas a leer así."
+>
+  <div class="space-y-6">
+    {CASES.map((c) => (
+      <article class="reveal grid gap-8 rounded-3xl border border-line bg-paper p-8 md:grid-cols-12 md:p-10">
+        <div class="md:col-span-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class:list={['rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-wider', statusStyle[c.status]]}>{c.status}</span>
+            <span class="font-mono text-xs text-ink-soft">{c.client} · {c.sector}</span>
+          </div>
+          <h3 class="mt-5 text-2xl font-semibold leading-tight md:text-3xl">{c.title}</h3>
+          <p class="mt-6 font-display text-4xl font-semibold text-brand">{c.metric.value}</p>
+          <p class="text-sm text-ink-soft">{c.metric.label}</p>
+        </div>
+        <dl class="grid gap-6 text-[15px] leading-relaxed md:col-span-8 md:grid-cols-3">
+          <div><dt class="font-mono text-xs uppercase tracking-wider text-ink-soft">El problema</dt><dd class="mt-2">{c.problem}</dd></div>
+          <div><dt class="font-mono text-xs uppercase tracking-wider text-ink-soft">Lo que hice</dt><dd class="mt-2">{c.solution}</dd></div>
+          <div><dt class="font-mono text-xs uppercase tracking-wider text-ink-soft">El resultado</dt><dd class="mt-2">{c.result}</dd></div>
+          <div class="flex flex-wrap gap-2 md:col-span-3">
+            {c.tools.map((t) => <span class="rounded-full border border-line px-3 py-1 font-mono text-xs">{t}</span>)}
+          </div>
+        </dl>
+      </article>
+    ))}
+  </div>
+</Section>

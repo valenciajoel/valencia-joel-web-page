@@ -1,36 +1,21 @@
-# Design Specs: The Architectural Mission Control (v2.0)
+# Diseño
 
-## 🎨 Palette (HSL - Dark Mode Only)
-*   **Deepspace (Background):** `hsl(230, 15%, 4%)` (Ultra-low dark blue-black).
-*   **Mission Blue (Primary):** `hsl(199, 100%, 50%)` (Brilliant Cyan/Antigravity Blue).
-*   **Panel Grey (Secondary):** `hsl(230, 15%, 8%)` (Darker panel backgrounds).
-*   **Ghost Slate (Accent):** `hsl(215, 20%, 65%)` (Faded professional grey-blue for accents).
-*   **Void Line (Border/Grid):** `hsla(215, 20%, 65%, 0.08)` (Subtle grid lines).
-*   **Pure Text:** `hsl(0, 0%, 98%)`.
+Cálido, claro y profesional. Tiene que sentirse cercano para un dueño de PyME, no como un panel técnico.
 
-## 🖋️ Typography (The Technical Stack)
-*   **Headings (H1-H3):** `Space Grotesk`, Bold. `tracking-tight`. (Futuristic, technical character).
-*   **Body & Descriptions:** `Inter`, Regular/Medium. `leading-relaxed`. (Legibility first).
-*   **Technical Labels & Data:** `JetBrains Mono`. (Precision labels, stats, breadcrumbs).
+## Colores (tokens en `src/styles/global.css`)
+- `paper` #f5f2eb (fondo) · `paper-2` #ece7dc (secciones alternas)
+- `ink` #17181c (texto y secciones oscuras) · `ink-soft` #4a4d55 (texto secundario)
+- `brand` #0f6b5c (verde: acciones y estado "En uso") · `brand-soft` #d6ebe5
+- `accent` #e8a33d (ámbar: subrayados, viñetas, "Prueba piloto")
+- `line` #d9d3c6 (bordes)
 
-## 🚀 Layout & Components
-*   **Modular Navbar:** 
-    *   Centralized, floating bar.
-    *   `backdrop-blur-lg` with `bg-background/20`.
-    *   Border: `1px solid hsla(0, 0%, 100%, 0.1)`.
-*   **Project Cards:**
-    *   No box-shadow.
-    *   Border illumination: Glow effect on hover using `linear-gradient` and `box-shadow: 0 0 20px -5px hsl(199, 100%, 50%)`.
-    *   Background: `linear-gradient(to bottom right, hsl(230, 15%, 6%), hsl(230, 15%, 4%))`.
-*   **Neural Grid:** Hero background features a subtle 80px x 80px grid. Each intersection should have a 1px "node" that pulses irregularly.
+## Tipografía (Fontsource, sin requests a Google)
+- Títulos: Bricolage Grotesque · Texto: Inter · Etiquetas y datos: JetBrains Mono
 
-## ✨ Animation Logic (GSAP + Lenis)
-*   **Neural Connect:** SVG Path "Connection Line" that follows the scroll position, literally connecting sections from the Hero down to the Footer.
-*   **Hero Sequence:** A "Network Boot" animation where the grid nodes light up before the text reveals.
-*   **Smoothing:** `Lenis` for core scrolling at 1.2s lerp.
-*   **Interactives:** Hovering Project Cards triggers a glow pulse and subtle scale (1.01).
+## Componentes
+- Tarjetas con borde fino y esquinas grandes (rounded-3xl), sin sombras.
+- Botones redondeados (rounded-full). Primario verde, secundario con borde.
+- Secciones con `eyebrow` en mono + título grande.
 
-## 🖼️ Iconography & Visual Assets
-*   **Icons:** Lucide-react (using `Primary` color for strokes, 1.5px weight).
-*   **Data Motifs:** Use "Architectural Blueprints" (thin white lines with low opacity) as background textures for section transitions.
-*   **Connection Lines:** SVG paths with animated `dash-offset` representing data flow.
+## Movimiento
+Solo un revelado suave al entrar en pantalla (IntersectionObserver). Respeta `prefers-reduced-motion`.

@@ -1,0 +1,32 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  tone?: 'paper' | 'alt' | 'ink';
+  class?: string;
+}
+const { id, eyebrow, title, intro, tone = 'paper', class: className = '' } = Astro.props;
+const tones = {
+  paper: 'bg-paper',
+  alt: 'bg-paper-2',
+  ink: 'bg-ink text-paper',
+};
+---
+<section id={id} class:list={['py-20 md:py-28', tones[tone], className]}>
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    {(eyebrow || title) && (
+      <header class="reveal mb-12 max-w-3xl">
+        {eyebrow && (
+          <p class:list={['font-mono text-xs uppercase tracking-[0.2em] mb-4', tone === 'ink' ? 'text-accent' : 'text-brand']}>
+            {eyebrow}
+          </p>
+        )}
+        {title && <h2 class="text-3xl md:text-5xl font-semibold leading-[1.05]">{title}</h2>}
+        {intro && <p class:list={['mt-5 text-lg leading-relaxed', tone === 'ink' ? 'text-paper/70' : 'text-ink-soft']}>{intro}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>

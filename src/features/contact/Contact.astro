@@ -1,0 +1,19 @@
+---
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import { profile, whatsappUrl, mailtoUrl } from '@/content/profile';
+---
+<Section id="contacto" tone="ink">
+  <div class="reveal mx-auto max-w-3xl text-center">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Contacto</p>
+    <h2 class="mt-5 text-4xl font-semibold leading-[1.02] md:text-6xl">Charlemos 30 minutos sobre tu negocio.</h2>
+    <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-paper/70">
+      Sin costo y sin compromiso. Me contás qué te está frenando y te digo con honestidad si te puedo ayudar.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <Button href={whatsappUrl()} external class="!bg-accent !text-ink hover:!bg-paper">Escribime por WhatsApp</Button>
+      <Button href={mailtoUrl()} class="!border !border-paper/40 !bg-transparent !text-paper hover:!bg-paper hover:!text-ink">{profile.contact.email}</Button>
+    </div>
+    <p class="mt-8 text-sm text-paper/50">{profile.location} · Trabajo presencial en GBA y CABA, y remoto.</p>
+  </div>
+</Section>

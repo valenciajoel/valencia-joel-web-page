@@ -1,0 +1,26 @@
+---
+import Section from '@/components/ui/Section.astro';
+const pains = [
+  'El stock del sistema no coincide con lo que hay en el depósito.',
+  'Todo depende de una planilla que solo entiende una persona.',
+  'Pasás horas copiando datos entre WhatsApp, Excel y la tienda.',
+  'Compraste un sistema y el equipo lo dejó de usar a los dos meses.',
+  'Usás un programa viejo que solo anda en una computadora.',
+  'Sabés que la IA te puede ayudar, pero no por dónde empezar.',
+];
+---
+<Section
+  id="problemas"
+  tone="alt"
+  eyebrow="¿Te suena?"
+  title="Si te pasa alguna de estas, podemos hablar."
+>
+  <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {pains.map((p, i) => (
+      <li class="reveal flex gap-4 rounded-2xl border border-line bg-paper p-6">
+        <span class="font-mono text-sm text-brand">{String(i + 1).padStart(2, '0')}</span>
+        <p class="leading-relaxed">{p}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
