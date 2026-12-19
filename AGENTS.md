@@ -28,7 +28,7 @@ Ya **no** es un portfolio de "Software Architect & Fullstack Developer" para CTO
 
 ## Estado
 - [x] Migración de Next.js a Astro con todas las secciones base.
-- [ ] Foto real de Joel en "Sobre mí".
+- [x] Foto de Joel en el hero.
 - [ ] Formulario de contacto (hoy: WhatsApp y email).
 - [ ] Caso Tiendanube con capturas.
 - [ ] Deploy en valenciajoel.com.

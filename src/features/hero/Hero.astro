@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Button from '@/components/ui/Button.astro';
+import photo from '@/assets/joel-valencia.png';
 import { profile, whatsappUrl } from '@/content/profile';
 const proof = [
   { value: '5 años', label: 'dentro de una fábrica, de operario a referente de sistemas' },
@@ -28,6 +30,14 @@ const proof = [
       </div>
     </div>
     <aside class="reveal md:col-span-4 md:self-end">
+      <Image
+        src={photo}
+        alt={`Foto de ${profile.name}`}
+        widths={[240, 480]}
+        sizes="(min-width: 768px) 240px, 160px"
+        loading="eager"
+        class="mb-8 aspect-square w-40 rounded-full object-cover ring-4 ring-paper outline-2 outline-brand md:w-60"
+      />
       <ul class="divide-y divide-line border-y border-line">
         {proof.map((p) => (
           <li class="py-5">
