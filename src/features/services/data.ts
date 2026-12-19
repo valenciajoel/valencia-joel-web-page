@@ -13,7 +13,7 @@ export const SERVICES: Service[] = [
     id: 'sistemas',
     title: 'Sistemas a medida',
     promise: 'Un sistema pensado para cómo trabaja tu negocio, no al revés.',
-    detail: 'Cuando el Excel ya no da más o el programa que usás te queda chico, armamos juntos el tuyo: desde una app simple en AppSheet hasta un sistema web completo. Primero escribimos qué tiene que hacer, después lo construyo y te acompaño hasta que tu equipo lo usa.',
+    detail: 'Creo sistemas que se adaptan a tu forma de trabajar. No estoy casado con ninguna plataforma: según lo que necesites, puede ser una app para el celular, una planilla automatizada o un sistema web completo. Primero definimos juntos qué tiene que hacer, después lo construyo y te acompaño hasta que tu equipo lo usa.',
   },
   {
     id: 'diagnostico',
@@ -31,7 +31,7 @@ export const SERVICES: Service[] = [
     id: 'automatizacion',
     title: 'Automatizaciones',
     promise: 'Menos horas copiando datos de un lado a otro.',
-    detail: 'Avisos, reportes, carga de datos y publicaciones que se hacen solos, con n8n, Apps Script o Excel. Documentado, para que no dependas de mí.',
+    detail: 'Avisos, reportes, carga de datos y publicaciones que se hacen solos, con la herramienta que mejor encaje en lo que ya usás. Documentado, para que no dependas de mí.',
   },
   {
     id: 'ia',

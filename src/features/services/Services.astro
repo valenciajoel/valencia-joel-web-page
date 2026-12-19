@@ -5,9 +5,9 @@ import { whatsappUrl } from '@/content/profile';
 import { SERVICES } from './data';
 const [featured, ...rest] = SERVICES;
 const proof = [
-  { what: 'El sistema de producción de una fábrica textil', how: 'Excel y VBA · +700 cortes registrados · en uso' },
-  { what: 'La gestión de una óptica, del programa viejo a la nube', how: 'AppSheet · migrada en menos de una semana' },
-  { what: 'Un ERP web para la misma fábrica', how: 'NestJS, React y PostgreSQL · 7 módulos especificados · en prueba piloto' },
+  { what: 'El sistema de producción de una fábrica textil', how: 'Hecho en Excel y VBA · +700 cortes registrados · en uso' },
+  { what: 'La gestión de una óptica, del programa viejo a la nube', how: 'Hecho en AppSheet · migrada en menos de una semana' },
+  { what: 'Un ERP web para la misma fábrica', how: 'Hecho a código · 7 módulos especificados · en prueba piloto' },
 ];
 ---
 <Section id="servicios" index="01" label="Servicios">
@@ -21,7 +21,7 @@ const proof = [
     <h3 class="mt-3 text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.03em]">{featured.title}</h3>
     <p class="mt-5 max-w-[30rem] text-[1.3125rem] leading-snug">{featured.promise}</p>
     <p class="mt-5 max-w-[38rem] text-[1.0625rem] leading-relaxed text-stone">{featured.detail}</p>
-    <p class="mt-10 font-sans text-[0.9375rem] text-stone">Algunos que ya hice</p>
+    <p class="mt-10 font-sans text-[0.9375rem] text-stone">Algunos que ya hice, cada uno con una herramienta distinta</p>
     <ul class="mt-3 border-b border-rule">
       {proof.map((p) => (
         <li class="grid gap-x-8 gap-y-1 border-t border-rule py-4 md:grid-cols-2">
