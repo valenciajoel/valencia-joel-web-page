@@ -2,8 +2,8 @@
 import Section from '@/components/ui/Section.astro';
 import { CASES } from './data';
 ---
-<Section id="casos" label="Trabajos recientes">
-  <h2 class="max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Resultados reales, con su estado real.</h2>
+<Section id="casos" index="02" label="Trabajos">
+  <h2 class="max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Trabajos reales, con su estado real.</h2>
   <p class="mt-6 max-w-[38rem] text-stone">Si algo está en prueba, lo vas a leer así.</p>
   <div class="mt-16 grid gap-px bg-rule sm:grid-cols-2">
     {CASES.map((c) => (

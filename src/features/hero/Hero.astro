@@ -3,35 +3,45 @@ import { Image } from 'astro:assets';
 import Button from '@/components/ui/Button.astro';
 import photo from '@/assets/joel-valencia.png';
 import { profile, whatsappUrl } from '@/content/profile';
+const principles = [
+  'Te acompaño de principio a fin',
+  'Primero entiendo, después propongo',
+  'Hablás siempre conmigo',
+  'Todo queda documentado',
+];
 ---
-<section class="mx-auto grid max-w-7xl gap-x-10 gap-y-12 px-6 pt-14 pb-24 md:grid-cols-12 md:px-10 md:pt-24 md:pb-32">
-  <div class="md:col-span-8 md:flex md:flex-col md:justify-between">
-    <h1 class="hero-in text-[clamp(3.25rem,8.2vw,7.5rem)] leading-[0.92] tracking-[-0.045em]">
-      Tecnología que tu equipo usa de verdad.
-    </h1>
-    <div class="mt-12 max-w-[34rem] md:mt-20">
-      <p class="hero-in hero-in-2 text-[1.3125rem] leading-[1.55]">
-        Ayudo a PyMEs a ordenar sus procesos, vender mejor online y aprovechar la automatización y la IA.
-        No vendo herramientas: primero entiendo cómo trabaja tu negocio, después propongo.
+<section class="mx-auto max-w-7xl px-6 pt-14 pb-20 md:px-10 md:pt-20 md:pb-24">
+  <div class="grid gap-x-10 gap-y-12 md:grid-cols-12">
+    <div class="md:col-span-8">
+      <p class="hero-in font-sans text-[0.9375rem] text-stone">Asesor de sistemas para PyMEs, desde Ramos Mejía</p>
+      <h1 class="hero-in mt-6 text-[clamp(3.25rem,8.2vw,7.5rem)] leading-[0.92] tracking-[-0.045em]">
+        Tecnología que tu equipo usa de verdad.
+      </h1>
+      <p class="hero-in hero-in-2 mt-10 max-w-[34rem] text-[1.3125rem] leading-[1.55]">
+        Soy Joel. Armo sistemas a medida para PyMEs y te acompaño a ordenar tu negocio, vender mejor online
+        y sumar automatización e IA, paso a paso y hablando en criollo. No hace falta que sepas de sistemas: para eso estoy yo.
       </p>
       <div class="hero-in hero-in-3 mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
         <Button href={whatsappUrl('Hola Joel, quiero pedir un diagnóstico para mi negocio.')} external>Pedir un diagnóstico</Button>
-        <Button href="#casos" variant="link">Ver casos reales</Button>
+        <Button href="#servicios" variant="link">Ver servicios</Button>
       </div>
     </div>
+    <figure class="hero-in hero-in-2 md:col-span-4 md:pt-10">
+      <Image
+        src={photo}
+        alt={`Retrato de ${profile.name}`}
+        widths={[326]}
+        sizes="326px"
+        loading="eager"
+        class="aspect-square w-2/3 max-w-[20rem] object-cover grayscale md:w-full"
+      />
+      <figcaption class="mt-4 font-sans text-[0.9375rem] leading-snug text-stone">
+        <span class="text-indigo">{profile.name}</span><br />
+        {profile.degree}. Con agenda para nuevos proyectos.
+      </figcaption>
+    </figure>
   </div>
-  <figure class="hero-in hero-in-2 md:col-span-4 md:pt-3">
-    <Image
-      src={photo}
-      alt={`Retrato de ${profile.name}`}
-      widths={[326]}
-      sizes="326px"
-      loading="eager"
-      class="aspect-square w-2/3 max-w-[20rem] object-cover grayscale-[20%] md:w-full"
-    />
-    <figcaption class="mt-4 font-sans text-[0.9375rem] leading-snug text-stone">
-      <span class="text-indigo">{profile.name}</span><br />
-      {profile.role}. {profile.degree}, {profile.location}.
-    </figcaption>
-  </figure>
+  <ul class="hero-in hero-in-3 mt-20 grid gap-x-10 border-t border-rule pt-6 font-sans text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
+    {principles.map((p) => <li class="py-1.5">{p}</li>)}
+  </ul>
 </section>

@@ -1,8 +1,7 @@
 ---
 import Section from '@/components/ui/Section.astro';
-import Button from '@/components/ui/Button.astro';
 ---
-<Section id="sobre-mi" label="Sobre mí">
+<Section id="sobre-mi" index="05" label="Sobre mí">
   <div class="grid gap-x-10 gap-y-10 md:grid-cols-9">
     <h2 class="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1] md:col-span-4">Conozco el negocio desde adentro.</h2>
     <div class="space-y-6 md:col-span-5">
@@ -23,7 +22,7 @@ import Button from '@/components/ui/Button.astro';
         Trabajo con Tiendanube, n8n, AppSheet, Google Sheets y Apps Script, Excel y VBA, ChatGPT, Claude y Postiz.
         Cuando hace falta un sistema propio, con NestJS, React y PostgreSQL.
       </p>
-      <div class="pt-2"><Button href="/cv" variant="link">Ver mi trayectoria completa</Button></div>
+      <p class="pt-2 font-sans text-[0.9375rem] text-stone">Mi trayectoria completa está en el <a href="/cv" class="border-b border-current text-indigo hover:opacity-70">CV</a>.</p>
     </div>
   </div>
 </Section>

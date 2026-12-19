@@ -3,27 +3,45 @@ import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import { whatsappUrl } from '@/content/profile';
 import { SERVICES } from './data';
+const [featured, ...rest] = SERVICES;
+const proof = [
+  { what: 'El sistema de producción de una fábrica textil', how: 'Excel y VBA · +700 cortes registrados · en uso' },
+  { what: 'La gestión de una óptica, del programa viejo a la nube', how: 'AppSheet · migrada en menos de una semana' },
+  { what: 'Un ERP web para la misma fábrica', how: 'NestJS, React y PostgreSQL · 7 módulos especificados · en prueba piloto' },
+];
 ---
-<Section id="servicios" label="Servicios">
-  <h2 class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Qué puedo hacer por tu negocio.</h2>
+<Section id="servicios" index="01" label="Servicios">
+  <h2 class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Cómo puedo acompañar a tu negocio.</h2>
   <p class="mt-6 max-w-[38rem] text-stone">
-    Soy un analista de sistemas que entiende de negocio, no un programador que te vende código.
-    Empiezo por lo que más te duele y avanzamos por etapas.
+    Empezamos por lo que más te duele y avanzamos por etapas, a tu ritmo. Si no sabés qué necesitás, para eso está el diagnóstico.
   </p>
-  <div class="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-    {SERVICES.map((s) => (
-      <article class="border-t border-indigo pt-5">
-        <p class="font-sans text-[0.9375rem] text-stone">{s.category}</p>
-        <h3 class="mt-2 text-[1.625rem] leading-tight">{s.title}</h3>
-        <p class="mt-4 text-[1.0625rem] leading-relaxed">{s.pitch}</p>
-        <ul class="mt-5 space-y-1.5 font-sans text-[0.9375rem] text-stone">
-          {s.includes.map((x) => <li>{x}</li>)}
-        </ul>
+
+  <article class="mt-14 bg-linen-light p-8 md:p-12">
+    <p class="font-sans text-[0.9375rem] text-stone">Lo que más disfruto hacer</p>
+    <h3 class="mt-3 text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.03em]">{featured.title}</h3>
+    <p class="mt-5 max-w-[30rem] text-[1.3125rem] leading-snug">{featured.promise}</p>
+    <p class="mt-5 max-w-[38rem] text-[1.0625rem] leading-relaxed text-stone">{featured.detail}</p>
+    <p class="mt-10 font-sans text-[0.9375rem] text-stone">Algunos que ya hice</p>
+    <ul class="mt-3 border-b border-rule">
+      {proof.map((p) => (
+        <li class="grid gap-x-8 gap-y-1 border-t border-rule py-4 md:grid-cols-2">
+          <span>{p.what}</span>
+          <span class="font-sans text-[0.9375rem] text-stone md:text-right">{p.how}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-8"><Button href={whatsappUrl('Hola Joel, me interesa un sistema a medida para mi negocio.')} external>Contame tu idea</Button></div>
+  </article>
+
+  <p class="mt-16 font-sans text-[0.9375rem] text-stone">Y también</p>
+  <div class="mt-3 border-b border-rule">
+    {rest.map((s) => (
+      <article class="grid gap-x-10 gap-y-3 border-t border-rule py-9 md:grid-cols-9">
+        <h3 class="text-[1.75rem] leading-tight md:col-span-3">{s.title}</h3>
+        <p class="text-[1.3125rem] leading-snug md:col-span-3">{s.promise}</p>
+        <p class="text-[1.0625rem] leading-relaxed text-stone md:col-span-3">{s.detail}</p>
       </article>
     ))}
-    <div class="flex flex-col justify-end border-t border-rule pt-5">
-      <p class="text-[1.0625rem] italic text-stone">¿No sabés cuál necesitás? Para eso está el diagnóstico.</p>
-      <div class="mt-5"><Button href={whatsappUrl('Hola Joel, no sé bien qué necesito. ¿Charlamos?')} external variant="link">Charlemos</Button></div>
-    </div>
   </div>
+  <div class="mt-10"><Button href={whatsappUrl('Hola Joel, quiero consultarte por un servicio.')} external variant="link">Consultar por un servicio</Button></div>
 </Section>

@@ -1,78 +1,42 @@
 export interface Service {
   id: string;
-  /** Una palabra que resume para qué sirve. */
-  category: string;
   title: string;
-  pitch: string;
-  includes: string[];
-  forWho: string;
+  /** Una frase: qué gana el negocio. */
+  promise: string;
+  /** Qué hago concretamente, en una línea. */
+  detail: string;
 }
 
-/** Servicios de asesoría. Orden = prioridad comercial. */
+/** Servicios de asesoría. Orden = prioridad comercial. El primero es el servicio destacado. */
 export const SERVICES: Service[] = [
   {
+    id: 'sistemas',
+    title: 'Sistemas a medida',
+    promise: 'Un sistema pensado para cómo trabaja tu negocio, no al revés.',
+    detail: 'Cuando el Excel ya no da más o el programa que usás te queda chico, armamos juntos el tuyo: desde una app simple en AppSheet hasta un sistema web completo. Primero escribimos qué tiene que hacer, después lo construyo y te acompaño hasta que tu equipo lo usa.',
+  },
+  {
     id: 'diagnostico',
-    category: 'Ordenar',
     title: 'Diagnóstico de procesos',
-    pitch:
-      'Recorro tu negocio área por área y te digo dónde se pierde tiempo, plata o control. Sin vender herramientas de entrada.',
-    includes: [
-      'Relevamiento con dueños y equipo',
-      'Mapa de procesos actual',
-      'Lista priorizada de mejoras con costo y esfuerzo',
-    ],
-    forWho: 'Para el que siente que "algo no cierra" pero no sabe por dónde empezar.',
+    promise: 'Saber dónde se te va el tiempo, la plata y el control, antes de gastar en una herramienta.',
+    detail: 'Recorro el negocio área por área con vos y tu equipo, y te entrego una lista de mejoras ordenada por costo y esfuerzo.',
   },
   {
     id: 'ecommerce',
-    category: 'Vender',
-    title: 'Tienda online y control de stock',
-    pitch:
-      'Pongo en marcha o reordeno tu tienda en Tiendanube: catálogo por variantes, stock que coincide con la realidad y un equipo que sabe usarla.',
-    includes: [
-      'Migración desde planillas u otros sistemas',
-      'Catálogo por variantes (talle, color, modelo)',
-      'Capacitación al equipo',
-    ],
-    forWho: 'Para comercios y mayoristas que venden por redes y pierden el control del stock.',
+    title: 'Tienda online y stock',
+    promise: 'Que lo que dice la tienda sea lo que hay en el depósito.',
+    detail: 'Pongo en marcha o reordeno tu Tiendanube: catálogo por talle, color y modelo, migración desde planillas y un equipo que sabe usarla.',
   },
   {
     id: 'automatizacion',
-    category: 'Automatizar',
     title: 'Automatizaciones',
-    pitch:
-      'Las tareas repetitivas las hace una máquina: avisos, reportes, carga de datos, publicaciones en redes.',
-    includes: [
-      'Flujos con n8n, Apps Script o Excel/VBA',
-      'Integración entre las herramientas que ya usás',
-      'Documentación para que no dependas de mí',
-    ],
-    forWho: 'Para equipos chicos que pasan horas copiando datos de un lado a otro.',
+    promise: 'Menos horas copiando datos de un lado a otro.',
+    detail: 'Avisos, reportes, carga de datos y publicaciones que se hacen solos, con n8n, Apps Script o Excel. Documentado, para que no dependas de mí.',
   },
   {
     id: 'ia',
-    category: 'Aprovechar la IA',
-    title: 'IA aplicada al día a día',
-    pitch:
-      'ChatGPT, Claude y agentes de IA trabajando como un empleado más: reportes, atención, contenido y carga de productos.',
-    includes: [
-      'Casos de uso concretos para tu negocio',
-      'Configuración y prompts listos para usar',
-      'Acompañamiento hasta que el equipo lo adopta',
-    ],
-    forWho: 'Para el que escucha hablar de IA todos los días y no sabe cómo bajarla a su negocio.',
-  },
-  {
-    id: 'sistemas',
-    category: 'Gestionar',
-    title: 'Sistemas de gestión a medida',
-    pitch:
-      'Cuando el Excel ya no da más: una app simple (AppSheet) o un sistema web, según lo que el negocio necesite de verdad.',
-    includes: [
-      'Especificación funcional antes de programar',
-      'Migración de datos históricos',
-      'Acceso desde cualquier dispositivo',
-    ],
-    forWho: 'Para negocios que dependen de un sistema viejo o de una planilla que solo entiende una persona.',
+    title: 'IA en el día a día',
+    promise: 'La IA trabajando como un empleado más, no como una promesa.',
+    detail: 'Casos de uso concretos con ChatGPT, Claude y agentes: reportes, atención, contenido y carga de productos. Configurado y explicado.',
   },
 ];

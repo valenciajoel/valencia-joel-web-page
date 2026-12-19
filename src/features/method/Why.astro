@@ -1,0 +1,19 @@
+---
+import Section from '@/components/ui/Section.astro';
+const reasons = [
+  { title: 'Hablás siempre conmigo.', text: 'La persona con la que tenés la primera charla es la misma que releva, implementa y capacita. Sin intermediarios.' },
+  { title: 'Conozco el negocio desde adentro.', text: 'Trabajé en la producción antes de trabajar en los sistemas. Entiendo la temporada alta, el stock y los talleres.' },
+  { title: 'Te digo lo que no necesitás.', text: 'Si un Excel bien armado resuelve el problema, no te voy a vender un sistema.' },
+];
+---
+<Section id="por-que" index="03" label="Por qué conmigo">
+  <h2 class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Un analista que habla tu idioma.</h2>
+  <div class="mt-14 grid gap-x-10 gap-y-10 md:grid-cols-3">
+    {reasons.map((r) => (
+      <div class="border-t border-indigo pt-5">
+        <h3 class="text-[1.5rem] leading-tight">{r.title}</h3>
+        <p class="mt-3 text-[1.0625rem] leading-relaxed text-stone">{r.text}</p>
+      </div>
+    ))}
+  </div>
+</Section>

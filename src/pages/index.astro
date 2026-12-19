@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/features/hero/Hero.astro';
-import Method from '@/features/method/Method.astro';
-import Cases from '@/features/cases/Cases.astro';
+import Manifesto from '@/features/method/Manifesto.astro';
 import Services from '@/features/services/Services.astro';
+import Cases from '@/features/cases/Cases.astro';
+import Why from '@/features/method/Why.astro';
+import Method from '@/features/method/Method.astro';
 import About from '@/features/about/About.astro';
+import Faq from '@/features/faq/Faq.astro';
 import Contact from '@/features/contact/Contact.astro';
 ---
-<!-- Orden: quién soy → cómo trabajo → prueba → qué ofrezco → por qué yo → hablemos -->
 <BaseLayout>
   <Hero />
-  <Method />
-  <Cases />
+  <Manifesto />
   <Services />
+  <Cases />
+  <Why />
+  <Method />
   <About />
+  <Faq />
   <Contact />
 </BaseLayout>
