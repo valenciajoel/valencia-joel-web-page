@@ -6,7 +6,7 @@ src/
 ├── layouts/BaseLayout.astro  # <head>, SEO, header y footer
 ├── components/ui/            # Compartido por 2+ features: Section (columna de margen + contenido), Button, SiteHeader, SiteFooter
 ├── features/
-│   ├── hero/  pains/  method/  about/  contact/
+│   ├── hero/  method/  about/  contact/
 │   ├── services/ (Services.astro + data.ts)
 │   ├── cases/    (Cases.astro + data.ts)
 │   └── cv/       (Resume.astro + data.ts)
