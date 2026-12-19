@@ -1,48 +1,57 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/familjen-grotesk';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
 
 @theme {
-  /* Títulos: Fraunces (serif cálida, transmite confianza). Texto y etiquetas: Plus Jakarta Sans. */
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-label: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  /* Títulos y navegación: Familjen Grotesk. Lectura: Newsreader (serif de texto). */
+  --font-sans: 'Familjen Grotesk Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
 
-  /* Paleta sobria y cálida: hueso, nogal, tinta marrón y bronce apagado */
-  --color-paper: #f4efe7;
-  --color-paper-2: #ebe4d8;
-  --color-ink: #2b2520;
-  --color-ink-soft: #6e655c;
-  --color-line: #dcd3c6;
-  --color-brand: #6f4e37;
-  --color-brand-soft: #e6dccd;
-  --color-accent: #b4935e;
+  /* Lino e índigo: la tela cruda y el teñido del denim. */
+  --color-linen: #e8e4db;
+  --color-linen-light: #f2efe9;
+  --color-indigo: #1e2a45;
+  --color-indigo-soft: #c8cdd8;
+  --color-stone: #66645f;
+  --color-rule: #cfcac0;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-linen font-serif text-indigo antialiased;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    font-optical-sizing: auto;
   }
   h1, h2, h3 {
-    @apply font-display font-normal tracking-tight text-balance;
+    @apply font-sans text-balance;
+    font-weight: 500;
+    letter-spacing: -0.025em;
   }
   ::selection {
-    @apply bg-accent text-ink;
+    @apply bg-indigo text-linen;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 }
+
+/* Un único momento de movimiento: la entrada del hero. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-in-2 { animation-delay: .12s; }
+.hero-in-3 { animation-delay: .24s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-in { animation: none; }
 }
-
-/* Revelado suave al hacer scroll (ver BaseLayout) */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }

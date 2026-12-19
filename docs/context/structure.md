@@ -3,10 +3,10 @@
 ```
 src/
 ├── content/profile.ts        # Fuente de verdad: nombre, rol, contacto, helpers de WhatsApp/mail
-├── layouts/BaseLayout.astro  # <head>, SEO, header, footer, revelado al hacer scroll
-├── components/ui/            # Compartido por 2+ features: Section, Button, SiteHeader, SiteFooter
+├── layouts/BaseLayout.astro  # <head>, SEO, header y footer
+├── components/ui/            # Compartido por 2+ features: Section (columna de margen + contenido), Button, SiteHeader, SiteFooter
 ├── features/
-│   ├── hero/  pains/  method/  about/  toolkit/  contact/
+│   ├── hero/  pains/  method/  about/  contact/
 │   ├── services/ (Services.astro + data.ts)
 │   ├── cases/    (Cases.astro + data.ts)
 │   └── cv/       (Resume.astro + data.ts)

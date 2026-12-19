@@ -28,24 +28,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_AR" />
-    <meta name="theme-color" content="#f4efe7" />
-    <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+    <meta name="theme-color" content="#e8e4db" />
   </head>
   <body>
-    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded">Saltar al contenido</a>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-indigo focus:text-linen focus:px-4 focus:py-2 focus:rounded">Saltar al contenido</a>
     <SiteHeader />
     <main id="contenido">
       <slot />
     </main>
     <SiteFooter />
-    <script>
-      const io = new IntersectionObserver(
-        (entries) => entries.forEach((e) => {
-          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-        }),
-        { threshold: 0.12 },
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    </script>
   </body>
 </html>

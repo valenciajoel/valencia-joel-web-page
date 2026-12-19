@@ -2,25 +2,17 @@
 import { profile, whatsappUrl } from '@/content/profile';
 const links = [
   { href: '/#servicios', label: 'Servicios' },
-  { href: '/#metodo', label: 'Cómo trabajo' },
   { href: '/#casos', label: 'Casos' },
   { href: '/#sobre-mi', label: 'Sobre mí' },
   { href: '/cv', label: 'CV' },
 ];
 ---
-<header class="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8" aria-label="Principal">
-    <a href="/" class="font-display text-lg">
-      {profile.name}<span class="text-brand">.</span>
-    </a>
-    <ul class="hidden items-center gap-7 text-sm text-ink-soft md:flex">
-      {links.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
+<header class="sticky top-0 z-50 bg-linen/90 backdrop-blur-sm">
+  <nav class="mx-auto flex max-w-7xl items-baseline justify-between gap-6 px-6 py-5 font-sans md:px-10" aria-label="Principal">
+    <a href="/" class="text-lg font-medium tracking-tight">{profile.name}</a>
+    <ul class="flex items-baseline gap-5 text-[0.9375rem] md:gap-8">
+      {links.map((l) => <li class="hidden md:block"><a href={l.href} class="text-stone hover:text-indigo">{l.label}</a></li>)}
+      <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" class="border-b border-indigo pb-0.5 font-medium hover:opacity-70">Escribime</a></li>
     </ul>
-    <a
-      href={whatsappUrl()}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand"
-    >Hablemos</a>
   </nav>
 </header>

@@ -2,28 +2,26 @@
 import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
 ---
-<Section id="sobre-mi" tone="alt" eyebrow="Sobre mí">
-  <div class="grid gap-12 md:grid-cols-12">
-    <div class="reveal md:col-span-5">
-      <h2 class="text-3xl leading-[1.05] md:text-5xl">Conozco el negocio desde adentro.</h2>
-    </div>
-    <div class="reveal space-y-6 text-lg leading-relaxed md:col-span-7 md:pt-2">
-      <p>
-        Soy Joel, Analista de Sistemas recibido en el Instituto de Tecnología ORT. Pero mi formación más importante
-        no fue en un aula: en 2021 entré como operario de corte en una fábrica textil mayorista de Ramos Mejía.
-      </p>
-      <p>
-        Desde ahí vi cómo se trabaja de verdad: los cuadernos, las planillas que nadie entiende, los sistemas que
-        se compran y nadie usa. Empecé automatizando lo que tenía a mano y hoy soy el referente de sistemas y
-        operaciones digitales de la empresa: tienda online, automatizaciones, IA y el sistema con el que opera la fábrica.
-      </p>
-      <p>
-        Esa mezcla es lo que ofrezco: <strong>criterio de negocio, capacidad técnica y trato cercano</strong> con
-        dueños, gerentes y equipos. Hablo tu idioma, no el de los programadores.
-      </p>
-      <div class="flex flex-wrap gap-4 pt-2">
-        <Button href="/cv" variant="secondary">Ver mi trayectoria</Button>
-      </div>
-    </div>
+<Section id="sobre-mi" label="Sobre mí">
+  <h2 class="max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Conozco el negocio desde adentro.</h2>
+  <div class="mt-12 max-w-[38rem] space-y-6">
+    <p>
+      Soy Joel, Analista de Sistemas recibido en el Instituto de Tecnología ORT. Pero mi formación más importante
+      no fue en un aula: en 2021 entré como operario de corte en una fábrica textil mayorista de Ramos Mejía.
+    </p>
+    <p>
+      Desde ahí vi cómo se trabaja de verdad: los cuadernos, las planillas que nadie entiende, los sistemas que
+      se compran y nadie usa. Empecé automatizando lo que tenía a mano y hoy soy el referente de sistemas y
+      operaciones digitales de la empresa: tienda online, automatizaciones, IA y el sistema con el que opera la fábrica.
+    </p>
+    <p>
+      Esa mezcla es lo que ofrezco: criterio de negocio, capacidad técnica y trato cercano con dueños,
+      gerentes y equipos. Hablo tu idioma, no el de los programadores.
+    </p>
+    <p class="text-stone">
+      Trabajo con Tiendanube, n8n, AppSheet, Google Sheets y Apps Script, Excel y VBA, ChatGPT, Claude y Postiz.
+      Cuando hace falta un sistema propio, con NestJS, React y PostgreSQL.
+    </p>
   </div>
+  <div class="mt-10"><Button href="/cv" variant="link">Ver mi trayectoria completa</Button></div>
 </Section>

@@ -1,19 +1,17 @@
 ---
-import Section from '@/components/ui/Section.astro';
-import Button from '@/components/ui/Button.astro';
 import { profile, whatsappUrl, mailtoUrl } from '@/content/profile';
 ---
-<Section id="contacto" tone="ink">
-  <div class="reveal mx-auto max-w-3xl text-center">
-    <p class="font-label font-semibold text-xs uppercase tracking-[0.2em] text-accent">Contacto</p>
-    <h2 class="mt-5 text-4xl leading-[1.02] md:text-6xl">Charlemos 30 minutos sobre tu negocio.</h2>
-    <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-paper/70">
-      Sin costo y sin compromiso. Me contás qué te está frenando y te digo con honestidad si te puedo ayudar.
-    </p>
-    <div class="mt-10 flex flex-wrap justify-center gap-4">
-      <Button href={whatsappUrl()} external class="!bg-accent !text-ink hover:!bg-paper">Escribime por WhatsApp</Button>
-      <Button href={mailtoUrl()} class="!border !border-paper/40 !bg-transparent !text-paper hover:!bg-paper hover:!text-ink">{profile.contact.email}</Button>
+<section id="contacto" class="bg-indigo text-linen">
+  <div class="mx-auto max-w-7xl px-6 pt-28 pb-20 md:px-10 md:pt-40">
+    <h2 class="max-w-[14ch] text-[clamp(3rem,7.5vw,6.75rem)] leading-[0.95] tracking-[-0.045em]">Charlemos 30 minutos sobre tu negocio.</h2>
+    <div class="mt-14 grid gap-10 md:grid-cols-12">
+      <p class="max-w-[30rem] text-[1.3125rem] leading-[1.55] text-linen/80 md:col-span-6">
+        Sin costo y sin compromiso. Me contás qué te está frenando y te digo con honestidad si te puedo ayudar.
+      </p>
+      <ul class="space-y-4 font-sans text-[1.375rem] md:col-span-6 md:justify-self-end">
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" class="border-b border-linen/60 pb-0.5 hover:border-linen">WhatsApp {profile.contact.whatsappLabel}</a></li>
+        <li><a href={mailtoUrl()} class="border-b border-linen/60 pb-0.5 hover:border-linen">{profile.contact.email}</a></li>
+      </ul>
     </div>
-    <p class="mt-8 text-sm text-paper/50">{profile.location} · Trabajo presencial en GBA y CABA, y remoto.</p>
   </div>
-</Section>
+</section>
