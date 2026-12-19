@@ -9,14 +9,21 @@ const steps = [
 ];
 ---
 <Section id="metodo" index="04" label="Cómo trabajamos">
-  <h2 class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Un proceso que hacemos juntos.</h2>
-  <ol class="mt-14 border-b border-rule">
-    {steps.map((s, i) => (
-      <li class="grid gap-x-10 gap-y-2 border-t border-rule py-7 md:grid-cols-9">
-        <p class="font-sans text-[0.9375rem] text-stone md:col-span-3"><span class="tabular-nums">{i + 1}.</span> {s.when}</p>
-        <h3 class="text-[1.5rem] leading-tight md:col-span-3">{s.title}</h3>
-        <p class="text-[1.0625rem] leading-relaxed text-stone md:col-span-3">{s.text}</p>
-      </li>
-    ))}
-  </ol>
+  <h2 data-reveal class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Un proceso que hacemos juntos.</h2>
+  <div class="relative mt-14">
+    <!-- La línea del camino: se completa a medida que bajás. -->
+    <div class="absolute top-2 bottom-2 left-[5px] w-px bg-rule" aria-hidden="true">
+      <div class="progress-fill h-full w-full origin-top bg-indigo"></div>
+    </div>
+    <ol class="space-y-2">
+      {steps.map((s, i) => (
+        <li data-reveal class="relative grid gap-x-10 gap-y-2 py-7 pl-10 md:grid-cols-9">
+          <span class="step-dot absolute top-[2.15rem] left-0 size-[11px] rounded-full border border-indigo/50 bg-linen" aria-hidden="true"></span>
+          <p class="font-sans text-[0.9375rem] text-stone md:col-span-3"><span class="tabular-nums">{i + 1}.</span> {s.when}</p>
+          <h3 class="text-[1.5rem] leading-tight md:col-span-3">{s.title}</h3>
+          <p class="text-[1.0625rem] leading-relaxed text-stone md:col-span-3">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
 </Section>

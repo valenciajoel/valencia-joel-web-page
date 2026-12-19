@@ -7,14 +7,14 @@ const faqs = [
   { q: '¿Trabajás a distancia?', a: 'Sí. Estoy en Ramos Mejía y puedo ir en persona por Gran Buenos Aires y CABA, o trabajar de forma remota.' },
 ];
 ---
-<Section id="preguntas" index="06" label="Preguntas">
-  <h2 class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Lo que me suelen preguntar.</h2>
+<Section id="preguntas" index="06" label="Preguntas" tone="light">
+  <h2 data-reveal class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Lo que me suelen preguntar.</h2>
   <div class="mt-14 border-b border-rule">
     {faqs.map((f) => (
-      <details class="group border-t border-rule">
-        <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-6 font-sans text-[1.375rem] [&::-webkit-details-marker]:hidden">
+      <details data-reveal class="group border-t border-rule">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-sans text-[1.375rem] transition-colors hover:text-indigo/70 [&::-webkit-details-marker]:hidden">
           {f.q}
-          <span class="text-stone transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          <span class="grid size-8 shrink-0 place-items-center rounded-full border border-rule text-stone transition-all duration-300 group-open:rotate-45 group-open:border-indigo group-open:bg-indigo group-open:text-linen" aria-hidden="true">+</span>
         </summary>
         <p class="max-w-[38rem] pb-7 text-stone">{f.a}</p>
       </details>

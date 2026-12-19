@@ -20,7 +20,15 @@ Un solo color de acción: índigo. Sin acentos brillantes.
 - Sin mayúsculas sostenidas, sin monoespaciadas, sin rótulos encima de cada título.
 
 ## Movimiento
-Un solo momento: la entrada del hero al cargar. Nada más se anima. Respeta `prefers-reduced-motion`.
+Joel pidió "más vida" sin caer en mil efectos. Cada movimiento tiene un motivo:
+- **Hero:** el título entra línea por línea; retrato en duotono índigo sobre lino; punto que late junto a "Con agenda".
+- **Cinta de principios** bajo el hero, lenta (60 s), se pausa al pasar el mouse.
+- **Aparición suave al hacer scroll** (`data-reveal`, un solo IntersectionObserver en `BaseLayout.astro`). Sin JS, todo se ve.
+- **Ilustración de línea** en "Sistemas a medida" (`SystemSketch.astro`): planilla, app y web conectadas; se dibuja al aparecer.
+- **Contador** en la métrica +700. **Proceso:** la línea y los puntos avanzan con el scroll (CSS `animation-timeline`, con respaldo estático).
+- **Hover:** subrayados que se dibujan, filas de servicios que se iluminan, tarjetas de trabajos que se aclaran, botón que se eleva 1 px.
+- **Textura:** grano de papel muy suave en todo el sitio. **Ritmo:** fondos lino y lino claro alternados; número de sección grande en Newsreader itálica.
+- Todo respeta `prefers-reduced-motion` (sin movimiento, contenido visible).
 
 ## Lo que evitamos a propósito
 Fondo crema con serif y acento terracota, tarjetas redondeadas iguales, numeración 01/02/03 donde no hay secuencia,

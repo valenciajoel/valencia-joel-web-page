@@ -7,12 +7,12 @@ interface Props {
 }
 const { href, variant = 'solid', external = false, class: className = '' } = Astro.props;
 const variants = {
-  solid: 'bg-indigo text-linen px-6 py-3.5 hover:bg-indigo/85',
-  link: 'border-b border-current pb-0.5 hover:opacity-70',
+  solid: 'bg-indigo text-linen px-6 py-3.5 shadow-[0_1px_0_rgb(30_42_69/.25),0_10px_24px_-14px_rgb(30_42_69/.6)] hover:-translate-y-px hover:shadow-[0_1px_0_rgb(30_42_69/.25),0_16px_30px_-14px_rgb(30_42_69/.7)] active:translate-y-0',
+  link: 'pb-1 link-redraw',
 };
 ---
 <a
   href={href}
-  class:list={['inline-block font-sans text-base font-medium transition-colors', variants[variant], className]}
+  class:list={['inline-block font-sans text-base font-medium transition-all duration-300', variants[variant], className]}
   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
 ><slot /></a>

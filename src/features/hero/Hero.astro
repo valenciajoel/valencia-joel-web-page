@@ -3,46 +3,70 @@ import { Image } from 'astro:assets';
 import Button from '@/components/ui/Button.astro';
 import photo from '@/assets/joel-valencia.png';
 import { profile, whatsappUrl } from '@/content/profile';
+const lines = ['Que tu', 'negocio no se', 'quede atrás.'];
 const principles = [
   'Te acompaño de principio a fin',
   'Primero entiendo, después propongo',
   'Hablás siempre conmigo',
   'Todo queda documentado',
+  'Avanzamos paso a paso',
 ];
 ---
-<section class="mx-auto max-w-7xl px-6 pt-14 pb-20 md:px-10 md:pt-20 md:pb-24">
-  <div class="grid gap-x-10 gap-y-12 md:grid-cols-12">
-    <div class="md:col-span-8">
-      <p class="hero-in font-sans text-[0.9375rem] text-stone">Asesor de sistemas para PyMEs, desde Ramos Mejía</p>
-      <h1 class="hero-in mt-6 text-[clamp(3.25rem,8.2vw,7.5rem)] leading-[0.92] tracking-[-0.045em]">
-        Que tu negocio no se quede atrás.
-      </h1>
-      <p class="hero-in hero-in-2 mt-10 max-w-[34rem] text-[1.3125rem] leading-[1.55]">
-        Soy Joel. Armo sistemas a medida y automatizaciones para PyMEs. Hoy, con las herramientas correctas,
-        una sola persona puede hacer lo que antes necesitaba un equipo entero. Te acompaño a dar ese paso y a seguir
-        avanzando, sin que tengas que saber de sistemas.
-      </p>
-      <div class="hero-in hero-in-3 mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <Button href={whatsappUrl('Hola Joel, quiero pedir un diagnóstico para mi negocio.')} external>Pedir un diagnóstico</Button>
-        <Button href="#servicios" variant="link">Ver servicios</Button>
+<section class="relative overflow-hidden">
+  <div class="mx-auto max-w-7xl px-6 pt-14 pb-16 md:px-10 md:pt-20 md:pb-24">
+    <div class="grid gap-x-10 gap-y-14 md:grid-cols-12">
+      <div class="md:col-span-8">
+        <p class="hero-in font-sans text-[0.9375rem] text-stone">Asesor de sistemas para PyMEs, desde Ramos Mejía</p>
+        <h1 class="mt-6 text-[clamp(3.25rem,8.2vw,7.5rem)] leading-[0.92] tracking-[-0.045em]">
+          {lines.map((l, i) => <span class="hero-line"><span style={`--i:${i}`}>{l}</span></span>)}
+        </h1>
+        <p class="hero-in hero-in-2 mt-10 max-w-[34rem] text-[1.3125rem] leading-[1.55]">
+          Soy Joel. Armo sistemas a medida y automatizaciones para PyMEs. Hoy, con las herramientas correctas,
+          una sola persona puede hacer lo que antes necesitaba un equipo entero. Te acompaño a dar ese paso y a seguir
+          avanzando, sin que tengas que saber de sistemas.
+        </p>
+        <div class="hero-in hero-in-3 mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Button href={whatsappUrl('Hola Joel, quiero pedir un diagnóstico para mi negocio.')} external>Pedir un diagnóstico</Button>
+          <Button href="#servicios" variant="link">Ver servicios</Button>
+        </div>
       </div>
+      <figure class="hero-in hero-in-2 md:col-span-4 md:pt-10">
+        <div class="relative w-2/3 max-w-[20rem] md:w-full">
+          <div class="absolute inset-0 translate-x-3 translate-y-3 border border-indigo/40" aria-hidden="true"></div>
+          <div class="duotone relative aspect-square overflow-hidden bg-linen-light">
+            <Image
+              src={photo}
+              alt={`Retrato de ${profile.name}`}
+              widths={[326]}
+              sizes="326px"
+              loading="eager"
+              class="size-full object-cover"
+            />
+          </div>
+        </div>
+        <figcaption class="mt-7 font-sans text-[0.9375rem] leading-snug text-stone">
+          <span class="text-indigo">{profile.name}</span><br />
+          {profile.degree}.
+          <span class="mt-2 flex items-center gap-2.5 text-indigo">
+            <span class="beat inline-block size-2 rounded-full bg-indigo" aria-hidden="true"></span>
+            Con agenda para nuevos proyectos
+          </span>
+        </figcaption>
+      </figure>
     </div>
-    <figure class="hero-in hero-in-2 md:col-span-4 md:pt-10">
-      <Image
-        src={photo}
-        alt={`Retrato de ${profile.name}`}
-        widths={[326]}
-        sizes="326px"
-        loading="eager"
-        class="aspect-square w-2/3 max-w-[20rem] object-cover grayscale md:w-full"
-      />
-      <figcaption class="mt-4 font-sans text-[0.9375rem] leading-snug text-stone">
-        <span class="text-indigo">{profile.name}</span><br />
-        {profile.degree}. Con agenda para nuevos proyectos.
-      </figcaption>
-    </figure>
   </div>
-  <ul class="hero-in hero-in-3 mt-20 grid gap-x-10 border-t border-rule pt-6 font-sans text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
-    {principles.map((p) => <li class="py-1.5">{p}</li>)}
-  </ul>
+  <div class="ribbon hero-in hero-in-3 border-y border-rule py-5" aria-label="Cómo trabajo">
+    <div class="ribbon-track">
+      {[0, 1].map((n) => (
+        <ul class:list={['flex shrink-0 items-center', n === 1 && 'ribbon-dup']} aria-hidden={n === 1 ? 'true' : undefined}>
+          {principles.map((p) => (
+            <li class="flex items-center px-8 font-serif text-[1.5rem] italic md:text-[1.875rem]">
+              <span class="mr-16 whitespace-nowrap">{p}</span>
+              <span class="size-1.5 rotate-45 bg-indigo/50" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
 </section>

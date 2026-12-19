@@ -29,6 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_AR" />
     <meta name="theme-color" content="#e8e4db" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-indigo focus:text-linen focus:px-4 focus:py-2 focus:rounded">Saltar al contenido</a>
@@ -37,5 +38,42 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      // Toda la vida de la página en un solo script chico: apariciones, contadores y cabecera.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const countUp = (el: HTMLElement) => {
+        const target = Number(el.dataset.count);
+        if (reduce || !target || target < 10) return;
+        const t0 = performance.now();
+        const dur = 1400;
+        const tick = (t: number) => {
+          const p = Math.min((t - t0) / dur, 1);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(tick);
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const el = e.target as HTMLElement;
+            el.classList.add('is-in');
+            el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+            io.unobserve(el);
+          }
+        },
+        { rootMargin: '0px 0px -12% 0px' },
+      );
+      document.querySelectorAll('[data-reveal], .draw').forEach((el) => io.observe(el));
+
+      const header = document.querySelector('[data-header]');
+      const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 12);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
   </body>
 </html>

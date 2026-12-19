@@ -2,21 +2,24 @@
 /**
  * Sección con columna de margen: número y nombre de la sección a la izquierda,
  * como el índice al margen de un libro, y el contenido en el resto.
+ * `tone="light"` alterna el fondo para dar ritmo entre secciones.
  */
 interface Props {
   id?: string;
   index: string;
   label: string;
   dark?: boolean;
+  tone?: 'base' | 'light';
   class?: string;
 }
-const { id, index, label, dark = false, class: className = '' } = Astro.props;
+const { id, index, label, dark = false, tone = 'base', class: className = '' } = Astro.props;
 ---
-<section id={id} class:list={[dark ? 'bg-indigo text-linen' : '', className]}>
-  <div class:list={['mx-auto grid max-w-7xl gap-y-8 px-6 py-24 md:grid-cols-12 md:gap-x-10 md:px-10 md:py-32', !dark && 'border-t border-rule']}>
-    <p class:list={['font-sans text-[0.9375rem] md:col-span-3 md:sticky md:top-24 md:self-start', dark ? 'text-indigo-soft' : 'text-stone']}>
-      <span class="tabular-nums">{index}</span> / {label}
-    </p>
+<section id={id} class:list={[dark ? 'bg-indigo text-linen' : tone === 'light' ? 'bg-linen-light' : '', className]}>
+  <div class:list={['mx-auto grid max-w-7xl gap-y-8 px-6 py-24 md:grid-cols-12 md:gap-x-10 md:px-10 md:py-32', !dark && tone === 'base' && 'border-t border-rule']}>
+    <div data-reveal class="flex items-baseline gap-3 md:col-span-3 md:sticky md:top-28 md:block md:self-start">
+      <p class:list={['font-serif text-[2.75rem] leading-none italic tabular-nums md:text-[4.5rem]', dark ? 'text-indigo-soft/60' : 'text-indigo/25']} aria-hidden="true">{index}</p>
+      <p class:list={['font-sans text-[0.9375rem] md:mt-3', dark ? 'text-indigo-soft' : 'text-stone']}>{label}</p>
+    </div>
     <div class="md:col-span-9">
       <slot />
     </div>
