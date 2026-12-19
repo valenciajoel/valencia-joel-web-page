@@ -19,11 +19,11 @@ const tones = {
     {(eyebrow || title) && (
       <header class="reveal mb-12 max-w-3xl">
         {eyebrow && (
-          <p class:list={['font-mono text-xs uppercase tracking-[0.2em] mb-4', tone === 'ink' ? 'text-accent' : 'text-brand']}>
+          <p class:list={['font-label font-semibold text-xs uppercase tracking-[0.2em] mb-4', tone === 'ink' ? 'text-accent' : 'text-brand']}>
             {eyebrow}
           </p>
         )}
-        {title && <h2 class="text-3xl md:text-5xl font-semibold leading-[1.05]">{title}</h2>}
+        {title && <h2 class="text-3xl md:text-5xl leading-[1.05]">{title}</h2>}
         {intro && <p class:list={['mt-5 text-lg leading-relaxed', tone === 'ink' ? 'text-paper/70' : 'text-ink-soft']}>{intro}</p>}
       </header>
     )}

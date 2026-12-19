@@ -1,22 +1,22 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/plus-jakarta-sans';
 
 @theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* Títulos: Fraunces (serif cálida, transmite confianza). Texto y etiquetas: Plus Jakarta Sans. */
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-label: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
 
-  /* Paleta: papel cálido + tinta + verde "en uso" + ámbar de acento */
-  --color-paper: #f5f2eb;
-  --color-paper-2: #ece7dc;
-  --color-ink: #17181c;
-  --color-ink-soft: #4a4d55;
-  --color-line: #d9d3c6;
-  --color-brand: #0f6b5c;
-  --color-brand-soft: #d6ebe5;
-  --color-accent: #e8a33d;
+  /* Paleta sobria y cálida: hueso, nogal, tinta marrón y bronce apagado */
+  --color-paper: #f4efe7;
+  --color-paper-2: #ebe4d8;
+  --color-ink: #2b2520;
+  --color-ink-soft: #6e655c;
+  --color-line: #dcd3c6;
+  --color-brand: #6f4e37;
+  --color-brand-soft: #e6dccd;
+  --color-accent: #b4935e;
 }
 
 @layer base {
@@ -28,7 +28,7 @@
     @apply bg-paper text-ink font-sans antialiased;
   }
   h1, h2, h3 {
-    @apply font-display tracking-tight text-balance;
+    @apply font-display font-normal tracking-tight text-balance;
   }
   ::selection {
     @apply bg-accent text-ink;

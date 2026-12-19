@@ -12,11 +12,11 @@ const proof = [
 <section class="relative overflow-hidden">
   <div class="mx-auto grid max-w-6xl gap-14 px-5 pt-16 pb-20 md:grid-cols-12 md:px-8 md:pt-24 md:pb-28">
     <div class="md:col-span-8">
-      <p class="reveal font-mono text-xs uppercase tracking-[0.2em] text-brand">
+      <p class="reveal font-label font-semibold text-xs uppercase tracking-[0.2em] text-brand">
         {profile.role} · {profile.degree}
       </p>
-      <h1 class="reveal mt-6 text-5xl font-semibold leading-[0.98] md:text-7xl">
-        Tecnología que tu equipo <span class="relative whitespace-nowrap"><span class="relative z-10">usa de verdad</span><span class="absolute inset-x-0 bottom-1 -z-0 h-3 bg-accent/60 md:h-4" aria-hidden="true"></span></span>.
+      <h1 class="reveal mt-6 text-5xl leading-[0.98] md:text-7xl">
+        Tecnología que tu equipo <span class="relative whitespace-nowrap"><span class="relative z-10">usa de verdad</span><span class="absolute inset-x-0 bottom-1 -z-0 h-3 bg-accent/30 md:h-4" aria-hidden="true"></span></span>.
       </h1>
       <p class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft md:text-xl">
         Ayudo a PyMEs a ordenar sus procesos, vender mejor online y aprovechar la automatización y la IA.
@@ -41,7 +41,7 @@ const proof = [
       <ul class="divide-y divide-line border-y border-line">
         {proof.map((p) => (
           <li class="py-5">
-            <p class="font-display text-3xl font-semibold text-brand">{p.value}</p>
+            <p class="font-display text-3xl text-brand">{p.value}</p>
             <p class="mt-1 text-sm leading-snug text-ink-soft">{p.label}</p>
           </li>
         ))}
