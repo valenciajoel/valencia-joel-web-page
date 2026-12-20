@@ -178,3 +178,9 @@ details[open]::details-content { block-size: auto; }
   [data-header].is-scrolled .cta-head { margin: -0.375rem 0; padding: .375rem .75rem; background: var(--color-indigo); color: var(--color-linen); }
   [data-header].is-scrolled .cta-head > span { border-color: transparent; }
 }
+
+/* ---------- El hilo de la cabecera: costura punteada en índigo ---------- */
+.thread { background: repeating-linear-gradient(90deg, var(--color-indigo) 0 6px, transparent 6px 10px); }
+
+/* Con GSAP manejando el dibujo al ritmo del scroll, se apagan las transiciones de CSS. */
+.js .draw.is-scrubbed path, .js .draw.is-scrubbed line, .js .draw.is-scrubbed rect, .js .draw.is-scrubbed circle, .js .draw.is-scrubbed .node { transition: none; }
