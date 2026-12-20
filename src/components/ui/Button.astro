@@ -1,18 +1,20 @@
 ---
 interface Props {
   href: string;
-  variant?: 'solid' | 'link';
+  /** solid: índigo sobre lino. inverse: lino sobre índigo (para fondos oscuros). link: subrayado. */
+  variant?: 'solid' | 'inverse' | 'link';
   external?: boolean;
   class?: string;
 }
 const { href, variant = 'solid', external = false, class: className = '' } = Astro.props;
 const variants = {
-  solid: 'bg-indigo text-linen px-6 py-3.5 shadow-[0_1px_0_rgb(30_42_69/.25),0_10px_24px_-14px_rgb(30_42_69/.6)] hover:-translate-y-px hover:shadow-[0_1px_0_rgb(30_42_69/.25),0_16px_30px_-14px_rgb(30_42_69/.7)] active:translate-y-0',
+  solid: 'bg-indigo text-linen px-6 py-3.5 hover:bg-[#2c3b5e] focus-visible:outline-indigo',
+  inverse: 'bg-linen text-indigo px-7 py-4 hover:bg-linen-light focus-visible:outline-linen',
   link: 'pb-1 link-redraw',
 };
 ---
 <a
   href={href}
-  class:list={['inline-block font-sans text-base font-medium transition-all duration-300', variants[variant], className]}
+  class:list={['inline-block font-sans text-base font-medium transition-colors duration-150', variants[variant], className]}
   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
 ><slot /></a>

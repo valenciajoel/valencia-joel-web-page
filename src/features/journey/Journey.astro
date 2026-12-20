@@ -22,20 +22,20 @@ const promises = [
   <h2 data-reveal class="max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">De la mesa de corte a los sistemas.</h2>
   <p data-reveal style="--i:1" class="mt-6 max-w-[34rem] text-stone">Los problemas de una PyME no los aprendí en un aula. Los viví.</p>
 
-  <ol class="mt-12 border-b border-rule">
+  <ol data-reveal class="mt-12 border-b border-rule">
     {steps.map((s, i) => (
-      <li data-reveal style={`--i:${i % 3}`} class="grid gap-x-10 gap-y-1 border-t border-rule py-5 md:grid-cols-9">
+      <li class="grid gap-x-10 gap-y-1 border-t border-rule py-5 md:grid-cols-9">
         <p class="font-sans text-[0.9375rem] text-stone tabular-nums md:col-span-2">{s.when}</p>
-        <h3 class:list={['text-[1.375rem] leading-tight md:col-span-4', i === steps.length - 1 && 'text-indigo']}>{s.title}</h3>
-        <p class="text-[1.0625rem] leading-relaxed text-stone md:col-span-3">{s.text}</p>
+        <h3 class:list={['text-[1.375rem] leading-tight md:col-span-3', i === steps.length - 1 && 'text-indigo']}>{s.title}</h3>
+        <p class="text-[1.0625rem] leading-relaxed text-stone md:col-span-4">{s.text}</p>
       </li>
     ))}
   </ol>
 
   <p class="mt-14 font-sans text-[0.9375rem] text-stone">Lo que eso significa para vos</p>
-  <ul class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-3">
-    {promises.map((p, i) => (
-      <li data-reveal style={`--i:${i}`} class="border-t border-indigo/30 pt-4 text-[1.1875rem] leading-snug">{p}</li>
+  <ul data-reveal class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-3">
+    {promises.map((p) => (
+      <li class="border-t border-indigo/30 pt-4 text-[1.1875rem] leading-snug">{p}</li>
     ))}
   </ul>
 

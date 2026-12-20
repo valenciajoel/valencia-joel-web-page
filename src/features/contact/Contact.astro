@@ -1,4 +1,5 @@
 ---
+import Button from '@/components/ui/Button.astro';
 import { profile, whatsappUrl, mailtoUrl } from '@/content/profile';
 ---
 <section id="contacto" class="bg-indigo text-linen">
@@ -8,10 +9,10 @@ import { profile, whatsappUrl, mailtoUrl } from '@/content/profile';
       <p class="max-w-[30rem] text-[1.3125rem] leading-[1.55] text-linen/80 md:col-span-6">
         Contame qué te está frenando. La primera charla dura 30 minutos y es gratis.
       </p>
-      <ul class="space-y-4 font-sans text-[1.375rem] md:col-span-6 md:justify-self-end">
-        <li><a href={whatsappUrl(profile.ctaMessage)} target="_blank" rel="noopener noreferrer" class="link-redraw pb-1">WhatsApp {profile.contact.whatsappLabel}</a></li>
-        <li><a href={mailtoUrl()} class="link-redraw pb-1">{profile.contact.email}</a></li>
-      </ul>
+      <div class="flex flex-col items-stretch gap-5 font-sans sm:items-start md:col-span-6 md:items-end md:justify-self-end">
+        <Button href={whatsappUrl(profile.ctaMessage)} external variant="inverse" class="w-full text-center text-[1.125rem] sm:w-auto">Escribime por WhatsApp</Button>
+        <a href={mailtoUrl()} class="link-redraw self-start pb-1 text-[1.125rem] text-linen/85 md:self-end">o por mail: {profile.contact.email}</a>
+      </div>
     </div>
   </div>
 </section>
