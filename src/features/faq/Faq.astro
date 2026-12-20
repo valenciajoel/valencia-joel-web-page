@@ -1,13 +1,13 @@
 ---
 import Section from '@/components/ui/Section.astro';
 const faqs = [
-  { q: '¿Tengo que saber de tecnología?', a: 'No. Mi trabajo es entender tu negocio y traducirlo a herramientas. Vos me contás cómo trabajan; yo me ocupo de la parte técnica y te la explico en criollo.' },
-  { q: '¿Y si ya tengo un sistema?', a: 'Lo miro primero. Muchas veces alcanza con ordenarlo y capacitar al equipo, como pasó con la tienda de María Chucena.' },
-  { q: '¿Cuánto cuesta?', a: 'Depende de lo que haga falta. Después de la primera charla te paso una propuesta por escrito, con alcance y precio.' },
-  { q: '¿Trabajás a distancia?', a: 'Sí. Estoy en Ramos Mejía y puedo ir en persona por Gran Buenos Aires y CABA, o trabajar de forma remota.' },
+  { q: '¿Tengo que saber de tecnología?', a: 'No. Vos me contás cómo trabajan; la parte técnica es mía y te la explico en criollo.' },
+  { q: '¿Cuánto cuesta?', a: 'Depende de lo que haga falta. La primera charla es gratis y después te paso una propuesta por escrito con el precio.' },
+  { q: '¿Y si un día no estás?', a: 'Todo queda documentado y tu equipo capacitado, para que no dependas de mí.' },
+  { q: '¿Trabajás a distancia?', a: 'Sí. También voy en persona por Gran Buenos Aires y CABA.' },
 ];
 ---
-<Section id="preguntas" index="06" label="Preguntas" tone="light">
+<Section id="preguntas" index="05" label="Preguntas" tone="light">
   <h2 data-reveal class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Lo que me suelen preguntar.</h2>
   <div class="mt-14 border-b border-rule">
     {faqs.map((f) => (

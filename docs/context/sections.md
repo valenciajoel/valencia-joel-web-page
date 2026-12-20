@@ -9,15 +9,18 @@ Tono: cercano, de acompañamiento ("te acompaño", "lo hacemos juntos"), voseo, 
 
 | # | Sección | Feature | Objetivo |
 |---|---------|---------|----------|
-| - | Hero | `hero` | Qué hace Joel, foto en blanco y negro, CTA, y 4 principios en una fila. |
-| - | La única regla | `method/Manifesto` | "Una herramienta que nadie usa no es una solución." Fondo índigo. |
-| 01 | Servicios | `services` | **Sistemas a medida** destacado (con 3 trabajos como prueba) y luego el resto en lista. |
-| 02 | Trabajos | `cases` | Grilla 2x2 con dato, problema, solución, resultado y estado real. |
-| 03 | Por qué conmigo | `method/Why` | Tres razones. |
-| 04 | Cómo trabajamos | `method/Method` | 5 pasos, del primer café (30 min gratis) al acompañamiento. |
-| 05 | Sobre mí | `about` | Historia y herramientas. Link discreto al CV. |
-| 06 | Preguntas | `faq` | Preguntas frecuentes con respuestas verificables. |
-| - | Contacto | `contact` | "¿Te suena alguna?" + "¿Damos el primer paso juntos?" |
+| - | Hero | `hero` | Qué hace Joel en dos frases, foto, un solo CTA (charla gratis de 30 min). |
+| - | ¿Te suena alguna? | `pains` | Cuatro dolores del cliente, arriba de todo. Fondo índigo. |
+| 01 | Servicios | `services` | **Sistemas a medida** destacado y el resto en grilla corta (título, promesa, una línea). |
+| 02 | Trabajos | `cases` | Grilla 2x2: dato, título, una frase de antes y después, estado real. |
+| 03 | Sobre mí | `journey` | Trayectoria de operario de corte a referente de sistemas + tres promesas. Link discreto al CV. |
+| 04 | Cómo trabajo | `method/Method` | 3 pasos: charla gratis, propuesta por escrito, implementación. |
+| 05 | Preguntas | `faq` | Cuatro preguntas, respuestas de una o dos frases. |
+| - | Contacto | `contact` | "¿Damos el primer paso juntos?" + WhatsApp y mail. |
+
+Regla de texto (dic 2026, tras evaluar con tres perfiles de cliente): la home no pasa de ~700 palabras.
+Cada sección dice una cosa y no repite lo que ya dijo otra. El detalle largo va al CV.
+El CV no aparece en el menú principal: solo en "Sobre mí" y en el pie, y sin lenguaje de búsqueda de empleo.
 
 ## CV (`/cv`)
 Trayectoria completa para recruiters, imprimible a PDF desde el navegador. Datos en `src/features/cv/data.ts`.

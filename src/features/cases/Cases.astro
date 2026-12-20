@@ -9,8 +9,7 @@ const split = (v: string) => {
 ---
 <Section id="casos" index="02" label="Trabajos">
   <h2 data-reveal class="max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Trabajos reales, con su estado real.</h2>
-  <p data-reveal style="--i:1" class="mt-6 max-w-[38rem] text-stone">Si algo está en prueba, lo vas a leer así.</p>
-  <div class="mt-16 grid gap-px bg-rule sm:grid-cols-2">
+  <div class="mt-14 grid gap-px bg-rule sm:grid-cols-2">
     {CASES.map((c, i) => (
       <article data-reveal style={`--i:${i % 2}`} class="group flex flex-col bg-linen py-10 transition-colors duration-500 hover:bg-linen-light sm:px-8 sm:first:pl-0 sm:[&:nth-child(odd)]:pl-0 sm:[&:nth-child(even)]:pr-0">
         <p class="flex items-center gap-2 font-sans text-[0.9375rem] text-stone">
@@ -19,10 +18,8 @@ const split = (v: string) => {
         </p>
         <p class="mt-8 font-sans text-[clamp(3rem,5vw,4.25rem)] leading-none font-medium tracking-[-0.045em] transition-transform duration-500 group-hover:-translate-y-1">{(() => { const m = split(c.metric.value); return <>{m.pre}<span class="tabular-nums" data-count={m.num || undefined}>{m.num}</span>{m.post}</>; })()}</p>
         <p class="mt-2 font-sans text-[0.9375rem] text-stone">{c.metric.label}</p>
-        <h3 class="mt-8 text-[1.625rem] leading-tight">{c.title}</h3>
-        <p class="mt-3 text-[1.0625rem] leading-relaxed text-stone">{c.problem}</p>
-        <p class="mt-3 text-[1.0625rem] leading-relaxed">{c.solution}</p>
-        <p class="mt-3 text-[1.0625rem] leading-relaxed italic">{c.result}</p>
+        <h3 class="mt-7 text-[1.625rem] leading-tight">{c.title}</h3>
+        <p class="mt-3 text-[1.0625rem] leading-relaxed text-stone">{c.summary}</p>
         <p class="mt-auto pt-6 font-sans text-[0.9375rem] text-stone">{c.tools.join(', ')}</p>
       </article>
     ))}
