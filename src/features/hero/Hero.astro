@@ -7,7 +7,9 @@ const lines = ['Que tu', 'negocio no se', 'quede atrás.'];
 const principles = ['Avanzamos paso a paso', 'Primero entiendo, después propongo', 'Todo queda documentado'];
 ---
 <section class="relative overflow-hidden">
-  <div class="mx-auto max-w-7xl px-6 pt-14 pb-16 md:px-10 md:pt-20 md:pb-24">
+  <!-- La tela 3D (Three.js) se monta acá solo en compu; desvanece hacia el título para no tapar la lectura. -->
+  <div data-cloth class="cloth pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-6 pt-14 pb-16 md:px-10 md:pt-20 md:pb-24">
     <div class="grid gap-x-10 gap-y-14 md:grid-cols-12">
       <div class="md:col-span-8">
         <p class="hero-in font-sans text-[0.9375rem] text-stone">Asesor de sistemas para PyMEs, desde Ramos Mejía</p>
@@ -48,7 +50,7 @@ const principles = ['Avanzamos paso a paso', 'Primero entiendo, después propong
       </figure>
     </div>
   </div>
-  <ul class="hero-in hero-in-3 flex flex-col items-center gap-x-14 gap-y-1 border-y border-rule px-6 py-5 font-serif text-[1.375rem] italic md:flex-row md:justify-center md:text-[1.75rem]" aria-label="Cómo trabajo">
+  <ul class="hero-in hero-in-3 relative flex flex-col items-center gap-x-14 gap-y-1 border-y border-rule px-6 py-5 font-serif text-[1.375rem] italic md:flex-row md:justify-center md:text-[1.75rem]" aria-label="Cómo trabajo">
     {principles.map((p, i) => (
       <li class="flex items-center gap-14 whitespace-nowrap">
         {i > 0 && <span class="hidden size-1.5 rotate-45 bg-indigo/50 md:inline-block" aria-hidden="true"></span>}

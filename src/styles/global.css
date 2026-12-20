@@ -184,3 +184,6 @@ details[open]::details-content { block-size: auto; }
 
 /* Con GSAP manejando el dibujo al ritmo del scroll, se apagan las transiciones de CSS. */
 .js .draw.is-scrubbed path, .js .draw.is-scrubbed line, .js .draw.is-scrubbed rect, .js .draw.is-scrubbed circle, .js .draw.is-scrubbed .node { transition: none; }
+
+/* ---------- Tela de lino 3D del hero: se apaga hacia el título para cuidar la lectura ---------- */
+.cloth { mask-image: linear-gradient(100deg, transparent 22%, #000 62%); }

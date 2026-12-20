@@ -31,6 +31,10 @@ Joel pidió "más vida" sin caer en mil efectos. Cada movimiento tiene un motivo
 - **Hover** solo en lo que se puede clickear: subrayados que se dibujan y botones que cambian de tono. Sin sombras ni elevación.
 - **Textura:** grano de papel suave sin modos de fusión. **Ritmo:** fondos lino y lino claro; filete a todo el ancho solo entre dos secciones del mismo fondo.
 - Sin contadores animados: la sección dice "estado real".
+- **GSAP** (`src/lib/motion.ts`, se carga cuando el navegador está libre): hilo punteado bajo la cabecera que avanza con la lectura,
+  menú que marca la sección activa y, en compu, el dibujo de "Sistemas a medida" que se arma al ritmo del scroll.
+- **Three.js** (`src/features/hero/cloth.ts`): tela de lino 3D tenue detrás del hero, que ondula y responde al mouse.
+  Solo en compu con mouse; se desvanece hacia el título, se pausa fuera de pantalla y nunca se descarga en el celular.
 - Todo respeta `prefers-reduced-motion` (sin movimiento, contenido visible).
 
 ## Lo que evitamos a propósito

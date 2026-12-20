@@ -5,6 +5,7 @@
  * - Hilo: una costura bajo la cabecera que avanza con la lectura de la página.
  * - Índice vivo: el menú marca la sección en la que estás.
  * - Sistemas a medida: en compu, el dibujo se arma al ritmo del scroll.
+ * - Tela de lino 3D en el hero (Three.js), solo en compu.
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -36,6 +37,12 @@ export function initMotion() {
       toggleClass: { targets: link, className: 'is-active' },
     });
   });
+
+  // Tela 3D del hero: solo en compu con mouse. Three se descarga recién acá.
+  const cloth = document.querySelector<HTMLElement>('[data-cloth]');
+  if (cloth && matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+    import('@/features/hero/cloth').then((m) => m.initCloth(cloth)).catch(() => {});
+  }
 
   const mm = gsap.matchMedia();
   mm.add('(min-width: 1024px)', () => {
