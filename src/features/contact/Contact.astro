@@ -1,0 +1,18 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { profile, whatsappUrl, mailtoUrl } from '@/content/profile';
+---
+<section id="contacto" class="bg-indigo text-linen">
+  <div class="mx-auto max-w-7xl px-6 pt-28 pb-20 md:px-10 md:pt-36">
+    <h2 data-reveal class="max-w-[14ch] text-[clamp(3rem,7.5vw,6.75rem)] leading-[0.95] tracking-[-0.045em]">¿Damos el primer paso juntos?</h2>
+    <div class="mt-14 grid gap-10 md:grid-cols-12">
+      <p class="max-w-[30rem] text-[1.3125rem] leading-[1.55] text-linen/80 md:col-span-6">
+        Contame qué te está frenando. La primera charla dura 30 minutos y es gratis.
+      </p>
+      <div class="flex flex-col items-stretch gap-5 font-sans sm:items-start md:col-span-6 md:items-end md:justify-self-end">
+        <Button href={whatsappUrl(profile.ctaMessage)} external variant="inverse" class="w-full text-center text-[1.125rem] sm:w-auto">Escribime por WhatsApp</Button>
+        <a href={mailtoUrl()} class="link-redraw self-start pb-1 text-[1.125rem] text-linen/85 md:self-end">o por mail: {profile.contact.email}</a>
+      </div>
+    </div>
+  </div>
+</section>

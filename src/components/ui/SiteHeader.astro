@@ -1,0 +1,20 @@
+---
+import { profile, whatsappUrl } from '@/content/profile';
+const links = [
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#casos', label: 'Trabajos' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
+  { href: '/#metodo', label: 'Cómo trabajo' },
+];
+---
+<header data-header class="sticky top-0 z-50 border-b border-transparent bg-linen transition-colors duration-300 [&.is-scrolled]:border-rule">
+  <nav class="mx-auto flex max-w-7xl items-baseline justify-between gap-6 px-6 py-5 font-sans md:px-10" aria-label="Principal">
+    <a href="/" class="flex items-center gap-2.5 text-lg font-medium tracking-tight"><span aria-hidden="true" class="grid size-7 place-items-center bg-indigo font-serif text-[1.05rem] italic text-linen">J</span>{profile.name}</a>
+    <ul class="flex items-baseline gap-5 text-[0.9375rem] md:gap-8">
+      {links.map((l) => <li class="hidden md:block"><a href={l.href} data-nav class="link-draw pb-0.5 text-stone hover:text-indigo [&.is-active]:bg-[length:100%_1px] [&.is-active]:text-indigo">{l.label}</a></li>)}
+      <li><a href={whatsappUrl(profile.ctaMessage)} target="_blank" rel="noopener noreferrer" class="cta-head -mx-2 -my-2.5 inline-block px-2 py-2.5 font-medium transition-colors duration-150 hover:opacity-70"><span class="border-b border-current pb-0.5">Escribime</span></a></li>
+    </ul>
+  </nav>
+  <!-- El hilo: una costura que avanza con la lectura (la mueve GSAP; sin JS no se ve). -->
+  <div data-thread class="thread absolute bottom-[-1px] left-0 h-px w-full origin-left scale-x-0" aria-hidden="true"></div>
+</header>

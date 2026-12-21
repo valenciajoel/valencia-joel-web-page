@@ -1,28 +1,25 @@
-# Project Vision: Joel Valencia Portfolio (Architect-First)
+# Visión del sitio
 
-## 🌌 The North Star
-Crear un portfolio de arquitectura de software de clase mundial que emule la estética "Mission Control / Agent-First" de **Google Antigravity**. El objetivo es transmitir **orden, escala y precisión técnica** de un vistazo, posicionando a Joel no solo como un desarrollador, sino como un **Software Architect** que lidera la toma de decisiones estratégicas.
+## Para qué existe
+Ser la carta de presentación de las **asesorías** de Joel: que un dueño de PyME entre, entienda en 10 segundos qué hace
+Joel, confíe en él por los casos reales y le escriba por WhatsApp.
 
-## 🎯 Target Audience
-*   **Perfil Principal:** CTO Técnico / Engineering Manager.
-*   **Qué buscan:** Estructura, escalabilidad, patrones de diseño (DDD, SOLID), claridad en el flujo de datos y capacidad de modernizar sistemas legacy.
+## Público
+1. **Principal:** dueños, gerentes y encargados de PyMEs (comercios, mayoristas, fábricas, servicios) de GBA y CABA.
+   No son técnicos. Quieren "un analista de sistemas que entienda del tema y brinde soluciones, no un programador".
+2. **Secundario:** recruiters y empresas que buscan analista funcional o implementador. Para ellos está `/cv`.
+   La home no menciona búsqueda de empleo.
 
-## 🎨 Personality & Tone
-*   **Estética:** Minimalista, Tecnológica, Profesional.
-*   **Vibe:** "Mission Control" (uso de grids sutiles, puntos de anclaje, tipografía técnica, fondos oscuros profundos con acentos claros).
-*   **Interactividad:** Fluidez absoluta mediante **GSAP** y **Lenis**. Micro-animaciones que resalten la jerarquía de la información (entradas suaves de texto, efectos de hover tecnológicos).
+## Posicionamiento
+- Rol: **Asesor de Sistemas y Operaciones Digitales** · Analista de Sistemas (ORT).
+- Diferencial: conoce el negocio desde adentro (empezó como operario en una fábrica textil), tiene capacidad técnica
+  y trato cercano con dueños, gerentes y equipos. Una implementación termina cuando la gente la usa.
+- Frase: "Conecto negocio, personas y tecnología."
 
-## 🛠️ Technical Stack
-*   **Framework:** Next.js 15 (App Router).
-*   **Styling:** Tailwind CSS 4.
-*   **Animations:** GSAP (ScrollTrigger) & Lenis (Smooth Scroll).
-*   **Architecture:** Scream Architecture & Scope Rule (internally).
-*   **CTAs:** WhatsApp, Email, Download CV.
+## Tono
+Serio y cálido, sin humor. Siempre de **vos**. Cercano, directo y honesto. Sin humo: cada caso muestra su estado real. Sin anglicismos ni jerga cuando hay una palabra común.
 
-## 🏚️ Landing Sections (Proposed Structure)
-1.  **Hero:** Frase de alto impacto arquitectónico + Visual evocador (estilo Antigravity).
-2.  **Architecture Philosophy:** Explicación de DDD, "Architect-First" y modelado de dominio.
-3.  **Core Expertise:** Visualización técnica de skills (Backend, Frontend, Patterns).
-4.  **Strategic Projects:** Casos de éxito (ERP Textil, Startup de IA, etc.) enfocados en el impacto y la arquitectura.
-5.  **Experience Timeline:** Trayectoria profesional.
-6.  **Contact (Mission Command):** Acceso rápido a WhatsApp, Email y CV.
+Eje de la voz de Joel: **no quedarse atrás y seguir avanzando**. Con sistemas y automatizaciones, una sola persona puede sostener lo que antes llevaba un equipo. Usarlo en los textos clave (hero, sobre mí, cierre) sin prometer resultados.
+
+## Conversión
+CTA principal: WhatsApp ("Pedir un diagnóstico"). Secundario: email. LinkedIn y CV en el pie.

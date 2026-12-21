@@ -1,0 +1,8 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Resume from '@/features/cv/Resume.astro';
+import { profile } from '@/content/profile';
+---
+<BaseLayout title={`CV · ${profile.fullName}`} description="Trayectoria de Joel Valencia: Analista de Sistemas, análisis funcional, implementación de sistemas y mejora de procesos.">
+  <Resume />
+</BaseLayout>

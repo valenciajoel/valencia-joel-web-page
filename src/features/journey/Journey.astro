@@ -1,0 +1,45 @@
+---
+import Section from '@/components/ui/Section.astro';
+import { profile } from '@/content/profile';
+/**
+ * Trayectoria de Joel en la empresa donde trabaja: la prueba de que entiende una PyME desde adentro.
+ * Solo hechos verificados (ver src/features/cv/data.ts). El ERP está en prueba piloto, no en producción.
+ */
+const steps = [
+  { when: '2021', title: 'Operario de corte', text: `Entré a ${profile.employer}, una fábrica textil mayorista de Ramos Mejía.` },
+  { when: 'Después', title: 'Automatizo lo que tengo a mano', text: 'Armé el sistema de producción. Hoy resuelve el 90% de cada corte.' },
+  { when: '2025', title: 'Analista de Sistemas', text: 'Me recibí en ORT mientras seguía trabajando en la fábrica.' },
+  { when: '2026', title: 'Sumo el área comercial digital', text: 'Tienda online, automatizaciones e IA.' },
+  { when: 'Hoy', title: 'Referente de Sistemas y Operaciones Digitales', text: 'Diseño y mantengo los sistemas de la empresa.' },
+];
+const promises = [
+  'Hablás siempre conmigo, del primer café a la capacitación.',
+  'Si un Excel bien armado resuelve el problema, no te voy a vender un sistema.',
+  'Una herramienta que nadie usa no es una solución: te acompaño hasta que tu equipo la usa.',
+];
+---
+<Section id="sobre-mi" index="03" label="Sobre mí" tone="light">
+  <h2 data-reveal class="max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">De la mesa de corte a los sistemas.</h2>
+  <p data-reveal style="--i:1" class="mt-6 max-w-[34rem] text-stone">Los problemas de una PyME no los aprendí en un aula. Los viví.</p>
+
+  <ol data-reveal class="mt-12 border-b border-rule">
+    {steps.map((s, i) => (
+      <li class="grid gap-x-10 gap-y-1 border-t border-rule py-5 md:grid-cols-9">
+        <p class="font-sans text-[0.9375rem] text-stone tabular-nums md:col-span-2">{s.when}</p>
+        <h3 class:list={['text-[1.375rem] leading-tight md:col-span-3', i === steps.length - 1 && 'text-indigo']}>{s.title}</h3>
+        <p class="text-[1.0625rem] leading-relaxed text-stone md:col-span-4">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+
+  <p class="mt-14 font-sans text-[0.9375rem] text-stone">Lo que eso significa para vos</p>
+  <ul data-reveal class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-3">
+    {promises.map((p) => (
+      <li class="border-t border-indigo/30 pt-4 text-[1.1875rem] leading-snug">{p}</li>
+    ))}
+  </ul>
+
+  <p class="mt-12 font-sans text-[0.9375rem] text-stone">
+    Herramientas, formación y experiencia completa en mi <a href="/cv" class="border-b border-current hover:text-indigo">CV</a>.
+  </p>
+</Section>
