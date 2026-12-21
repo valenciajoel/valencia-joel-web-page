@@ -13,6 +13,10 @@ export const profile = {
   degree: 'Analista de Sistemas (ORT)',
   location: 'Ramos Mejía, Buenos Aires',
   tagline: 'Conecto negocio, personas y tecnología.',
+  /** Empresa donde trabaja Joel. Dio permiso para ser nombrada en la web (confirmado por Joel, dic 2026). */
+  employer: 'María Chucena',
+  /** Mensaje único de llamado a la acción en toda la home. */
+  ctaMessage: 'Hola Joel, quiero agendar la charla gratis de 30 minutos.',
   contact: {
     email: 'valenciajoeldamian@gmail.com',
     whatsapp: '5491131447823',

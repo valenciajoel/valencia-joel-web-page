@@ -4,41 +4,36 @@ import Button from '@/components/ui/Button.astro';
 import photo from '@/assets/joel-valencia.png';
 import { profile, whatsappUrl } from '@/content/profile';
 const lines = ['Que tu', 'negocio no se', 'quede atrás.'];
-const principles = [
-  'Te acompaño de principio a fin',
-  'Primero entiendo, después propongo',
-  'Hablás siempre conmigo',
-  'Todo queda documentado',
-  'Avanzamos paso a paso',
-];
+const principles = ['Avanzamos paso a paso', 'Primero entiendo, después propongo', 'Todo queda documentado'];
 ---
 <section class="relative overflow-hidden">
-  <div class="mx-auto max-w-7xl px-6 pt-14 pb-16 md:px-10 md:pt-20 md:pb-24">
+  <!-- La tela 3D (Three.js) se monta acá solo en compu; desvanece hacia el título para no tapar la lectura. -->
+  <div data-cloth class="cloth pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-6 pt-14 pb-16 md:px-10 md:pt-20 md:pb-24">
     <div class="grid gap-x-10 gap-y-14 md:grid-cols-12">
       <div class="md:col-span-8">
         <p class="hero-in font-sans text-[0.9375rem] text-stone">Asesor de sistemas para PyMEs, desde Ramos Mejía</p>
         <h1 class="mt-6 text-[clamp(3.25rem,8.2vw,7.5rem)] leading-[0.92] tracking-[-0.045em]">
           {lines.map((l, i) => <span class="hero-line"><span style={`--i:${i}`}>{l}</span></span>)}
         </h1>
-        <p class="hero-in hero-in-2 mt-10 max-w-[34rem] text-[1.3125rem] leading-[1.55]">
-          Soy Joel. Armo sistemas a medida y automatizaciones para PyMEs. Hoy, con las herramientas correctas,
-          una sola persona puede hacer lo que antes necesitaba un equipo entero. Te acompaño a dar ese paso y a seguir
-          avanzando, sin que tengas que saber de sistemas.
+        <p class="hero-in hero-in-2 mt-10 max-w-[30rem] text-[1.3125rem] leading-[1.55]">
+          Soy Joel. Armo sistemas y automatizaciones para PyMEs, para que hagas más con el equipo que ya tenés.
+          No hace falta que sepas de sistemas.
         </p>
         <div class="hero-in hero-in-3 mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Button href={whatsappUrl('Hola Joel, quiero pedir un diagnóstico para mi negocio.')} external>Pedir un diagnóstico</Button>
-          <Button href="#servicios" variant="link">Ver servicios</Button>
+          <Button href={whatsappUrl(profile.ctaMessage)} external>Charla gratis de 30 min</Button>
+          <Button href="#casos" variant="link">Ver trabajos</Button>
         </div>
       </div>
-      <figure class="hero-in hero-in-2 md:col-span-4 md:pt-10">
-        <div class="relative w-2/3 max-w-[20rem] md:w-full">
-          <div class="absolute inset-0 translate-x-3 translate-y-3 border border-indigo/40" aria-hidden="true"></div>
+      <figure class="hero-fade md:col-span-3 md:col-start-10 md:pt-10">
+        <div class="relative ml-1.5 w-2/3 max-w-[20rem] md:ml-0 md:w-full md:max-w-none">
+          <div class="stitch" aria-hidden="true"></div>
           <div class="duotone relative aspect-square overflow-hidden bg-linen-light">
             <Image
               src={photo}
               alt={`Retrato de ${profile.name}`}
-              widths={[326]}
-              sizes="326px"
+              widths={[300, 600]}
+              sizes="(min-width: 768px) 300px, 66vw"
               loading="eager"
               class="size-full object-cover"
             />
@@ -55,18 +50,12 @@ const principles = [
       </figure>
     </div>
   </div>
-  <div class="ribbon hero-in hero-in-3 border-y border-rule py-5" aria-label="Cómo trabajo">
-    <div class="ribbon-track">
-      {[0, 1].map((n) => (
-        <ul class:list={['flex shrink-0 items-center', n === 1 && 'ribbon-dup']} aria-hidden={n === 1 ? 'true' : undefined}>
-          {principles.map((p) => (
-            <li class="flex items-center px-8 font-serif text-[1.5rem] italic md:text-[1.875rem]">
-              <span class="mr-16 whitespace-nowrap">{p}</span>
-              <span class="size-1.5 rotate-45 bg-indigo/50" aria-hidden="true"></span>
-            </li>
-          ))}
-        </ul>
-      ))}
-    </div>
-  </div>
+  <ul class="hero-in hero-in-3 relative flex flex-col items-center gap-x-14 gap-y-1 border-y border-rule px-6 py-5 font-serif text-[1.375rem] italic md:flex-row md:justify-center md:text-[1.75rem]" aria-label="Cómo trabajo">
+    {principles.map((p, i) => (
+      <li class="flex items-center gap-14 whitespace-nowrap">
+        {i > 0 && <span class="hidden size-1.5 rotate-45 bg-indigo/50 md:inline-block" aria-hidden="true"></span>}
+        {p}
+      </li>
+    ))}
+  </ul>
 </section>

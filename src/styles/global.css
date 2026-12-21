@@ -13,7 +13,7 @@
   --color-linen-light: #f2efe9;
   --color-indigo: #1e2a45;
   --color-indigo-soft: #c8cdd8;
-  --color-stone: #66645f;
+  --color-stone: #5c5a55;
   --color-rule: #cfcac0;
 }
 
@@ -49,34 +49,43 @@ body::before {
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .16 0 0 0 0 .27 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .16 0 0 0 0 .27 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-:root { --ease-out: cubic-bezier(.2,.7,.2,1); }
+:root {
+  /* Una sola escala de tiempos para todo el sitio. */
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+  --t-hover: 150ms;
+  --t-ui: 300ms;
+  --t-reveal: 600ms;
+  --t-hero: 700ms;
+}
 
 /* ---------- Hero: el título entra línea por línea ---------- */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes line-up {
   from { transform: translateY(105%); }
   to { transform: none; }
 }
-.hero-in { animation: rise 0.9s var(--ease-out) both; }
-.hero-in-2 { animation-delay: .5s; }
-.hero-in-3 { animation-delay: .65s; }
+.hero-in { animation: rise var(--t-reveal) var(--ease-out) both; }
+.hero-in-2 { animation-delay: .35s; }
+.hero-in-3 { animation-delay: .5s; }
+.hero-fade { animation: fade var(--t-hero) var(--ease-out) .25s both; }
 .hero-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
-.hero-line > span { display: block; animation: line-up 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
+.hero-line > span { display: block; animation: line-up var(--t-hero) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
 
 /* ---------- Aparición suave al hacer scroll (solo con JS) ---------- */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms);
+  transform: translateY(12px);
+  transition: opacity var(--t-reveal) var(--ease-out), transform var(--t-reveal) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
@@ -86,7 +95,7 @@ body::before {
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
-  transition: background-size .45s var(--ease-out), color .2s;
+  transition: background-size var(--t-ui) var(--ease-out), color var(--t-hover);
 }
 .link-draw:hover, .link-draw:focus-visible { background-size: 100% 1px; }
 
@@ -98,12 +107,7 @@ body::before {
   background-position: 0 100%;
   background-repeat: no-repeat;
 }
-.link-redraw:hover, .link-redraw:focus-visible { animation: redraw .7s var(--ease-out); }
-
-/* ---------- Cinta de principios ---------- */
-@keyframes ribbon { to { transform: translateX(-50%); } }
-.ribbon-track { display: flex; width: max-content; animation: ribbon 60s linear infinite; }
-.ribbon:hover .ribbon-track { animation-play-state: paused; }
+.link-redraw:hover, .link-redraw:focus-visible { animation: redraw .45s var(--ease-out); }
 
 /* ---------- Ilustración: trazos que se dibujan ---------- */
 .draw path, .draw line, .draw rect, .draw circle {
@@ -112,56 +116,74 @@ body::before {
 }
 .js .draw:not(.is-in) path, .js .draw:not(.is-in) line, .js .draw:not(.is-in) rect, .js .draw:not(.is-in) circle { stroke-dashoffset: 1; }
 .js .draw path, .js .draw line, .js .draw rect, .js .draw circle {
-  transition: stroke-dashoffset 1.6s var(--ease-out);
+  transition: stroke-dashoffset 500ms var(--ease-out);
   transition-delay: calc(var(--d, 0) * 1ms);
 }
+/* Primero las piezas, después las conexiones, al final el punto que las une. */
+.js .draw .link { transition-duration: 600ms; transition-timing-function: var(--ease-in-out); }
+.draw .node { transform-box: fill-box; transform-origin: center; }
+.js .draw:not(.is-in) .node { opacity: 0; transform: scale(.6); }
+.js .draw .node { transition: opacity 250ms var(--ease-out) 1750ms, transform 250ms var(--ease-out) 1750ms; }
 
 /* ---------- Disponible: punto que late despacio ---------- */
 @keyframes beat { 0%, 100% { box-shadow: 0 0 0 0 rgb(30 42 69 / .35); } 50% { box-shadow: 0 0 0 6px rgb(30 42 69 / 0); } }
-.beat { animation: beat 2.8s ease-in-out infinite; }
+.beat { animation: beat 2.8s ease-in-out 3; }
 
-/* ---------- Proceso: la línea avanza con el scroll ---------- */
+/* ---------- Proceso: la línea avanza con el scroll y prende cada paso al alcanzarlo ---------- */
+/* Sin soporte (Firefox): la línea y los puntos quedan llenos. */
+.step-dot { background-color: var(--color-indigo); border-color: var(--color-indigo); }
 @supports (animation-timeline: view()) {
+  .steps { timeline-scope: --pasos; }
+  .steps ol { view-timeline-name: --pasos; }
   @keyframes fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  .progress-fill { animation: fill linear both; }
-  .progress-fill.progress-fill { animation-timeline: view(); animation-range: entry 30% cover 65%; }
-  @keyframes dot-on { to { background-color: var(--color-indigo); border-color: var(--color-indigo); } }
-  .step-dot { animation: dot-on linear both; }
-  .step-dot.step-dot { animation-timeline: view(); animation-range: entry 80% cover 50%; }
+  .progress-fill { animation: fill linear both; animation-timeline: --pasos; animation-range: cover 20% cover 60%; }
+  @keyframes dot-on { from { background-color: var(--color-linen); border-color: rgb(30 42 69 / .5); } to { background-color: var(--color-indigo); border-color: var(--color-indigo); } }
+  .step-dot {
+    animation: dot-on steps(1, end) both;
+    animation-timeline: --pasos;
+    animation-range: cover calc(20% + 40% * var(--p, 0)) cover calc(20.5% + 40% * var(--p, 0));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .link-redraw:hover, .hero-in, .hero-line > span, .ribbon-track, .beat, .progress-fill, .step-dot { animation: none; }
+  .link-redraw:hover, .hero-in, .hero-fade, .hero-line > span, .beat, .progress-fill, .step-dot { animation: none; }
   .progress-fill { transform: none; }
+  .step-dot { background-color: var(--color-indigo); border-color: var(--color-indigo); }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .js .draw path, .js .draw line, .js .draw rect, .js .draw circle { stroke-dashoffset: 0 !important; transition: none; }
-  .ribbon-track { flex-wrap: wrap; width: auto; }
-  .ribbon-dup { display: none; }
+  .js .draw .node { opacity: 1 !important; transform: none !important; transition: none; }
 }
 
 /* ---------- Retrato en duotono índigo sobre lino ---------- */
-.duotone img { filter: grayscale(1) contrast(1.08) brightness(1.05); mix-blend-mode: multiply; transition: filter .8s var(--ease-out); }
-.duotone::after { content: ''; position: absolute; inset: 0; background: var(--color-indigo); mix-blend-mode: lighten; pointer-events: none; transition: opacity .8s var(--ease-out); }
+.duotone img { filter: grayscale(1) contrast(1.08) brightness(1.05); mix-blend-mode: multiply; transition: filter var(--t-reveal) var(--ease-out); }
+.duotone::after { content: ''; position: absolute; inset: 0; background: var(--color-indigo); mix-blend-mode: lighten; pointer-events: none; transition: opacity var(--t-reveal) var(--ease-out); }
 .duotone:hover::after { opacity: .55; }
-
-/* ---------- Filas que se iluminan al pasar el mouse ---------- */
-.row-sweep::before {
-  content: ''; position: absolute; inset: 0 -1.25rem; z-index: -1;
-  background: var(--color-linen-light);
-  transform: scaleX(0); transform-origin: left;
-  transition: transform .6s var(--ease-out);
-}
-.row-sweep { isolation: isolate; }
-.row-sweep:hover::before { transform: scaleX(1); }
-.row-sweep:hover h3 { transform: translateX(.5rem); }
 
 /* ---------- Preguntas: la respuesta se despliega con suavidad ---------- */
 :root { interpolate-size: allow-keywords; }
 details::details-content {
   block-size: 0;
   overflow: hidden;
-  transition: block-size .45s var(--ease-out), content-visibility .45s allow-discrete;
+  transition: block-size var(--t-ui) var(--ease-out), content-visibility var(--t-ui) allow-discrete;
 }
 details[open]::details-content { block-size: auto; }
 @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
+
+/* ---------- Pespunte: el marco de la foto como una costura (guiño textil, usado una sola vez) ---------- */
+.stitch { position: absolute; inset: -6px; border: 1px dashed rgb(30 42 69 / .55); pointer-events: none; }
+
+/* ---------- "Escribime" en celular: al bajar, se vuelve un botón fijo arriba ---------- */
+@media (max-width: 767px) {
+  [data-header].is-scrolled .cta-head { margin: -0.375rem 0; padding: .375rem .75rem; background: var(--color-indigo); color: var(--color-linen); }
+  [data-header].is-scrolled .cta-head > span { border-color: transparent; }
+}
+
+/* ---------- El hilo de la cabecera: costura punteada en índigo ---------- */
+.thread { background: repeating-linear-gradient(90deg, var(--color-indigo) 0 6px, transparent 6px 10px); }
+
+/* Con GSAP manejando el dibujo al ritmo del scroll, se apagan las transiciones de CSS. */
+.js .draw.is-scrubbed path, .js .draw.is-scrubbed line, .js .draw.is-scrubbed rect, .js .draw.is-scrubbed circle, .js .draw.is-scrubbed .node { transition: none; }
+
+/* ---------- Tela de lino 3D del hero: se apaga hacia el título para cuidar la lectura ---------- */
+.cloth { mask-image: linear-gradient(100deg, transparent 22%, #000 62%); }

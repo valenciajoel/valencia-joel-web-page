@@ -5,49 +5,30 @@ import { whatsappUrl } from '@/content/profile';
 import { SERVICES } from './data';
 import SystemSketch from './SystemSketch.astro';
 const [featured, ...rest] = SERVICES;
-const proof = [
-  { what: 'El sistema de producción de una fábrica textil', how: 'Hecho en Excel y VBA · +700 cortes registrados · en uso' },
-  { what: 'La gestión de una óptica, del programa viejo a la nube', how: 'Hecho en AppSheet · migrada en menos de una semana' },
-  { what: 'Un ERP web para la misma fábrica', how: 'Hecho a código · 7 módulos especificados · en prueba piloto' },
-];
 ---
 <Section id="servicios" index="01" label="Servicios">
-  <h2 data-reveal class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">Cómo puedo acompañar a tu negocio.</h2>
-  <p data-reveal style="--i:1" class="mt-6 max-w-[38rem] text-stone">
-    Empezamos por lo que más te duele y avanzamos por etapas, a tu ritmo. Si no sabés qué necesitás, para eso está el diagnóstico.
-  </p>
+  <h2 data-reveal class="max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1]">En qué te puedo ayudar.</h2>
 
-  <article data-reveal class="relative mt-14 bg-linen-light p-8 shadow-[0_1px_0_var(--color-rule),0_30px_60px_-40px_rgb(30_42_69/.35)] md:p-12">
-    <div class="grid gap-10 lg:grid-cols-[1fr_15rem] lg:items-start">
+  <article data-reveal class="relative mt-12 border-t border-indigo bg-linen-light p-8 md:p-12">
+    <div class="grid gap-10 lg:grid-cols-[1fr_17rem] lg:items-end">
       <div>
         <p class="font-sans text-[0.9375rem] text-stone">Mi servicio principal</p>
         <h3 class="mt-3 text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.03em]">{featured.title}</h3>
         <p class="mt-5 max-w-[30rem] text-[1.3125rem] leading-snug">{featured.promise}</p>
-        <p class="mt-5 max-w-[38rem] text-[1.0625rem] leading-relaxed text-stone">{featured.detail}</p>
+        <p class="mt-4 max-w-[34rem] text-[1.0625rem] leading-relaxed text-stone">{featured.detail}</p>
+        <div class="mt-8"><Button href={whatsappUrl('Hola Joel, me interesa un sistema a medida para mi negocio.')} external>Contame tu idea</Button></div>
       </div>
-      <div class="hidden max-w-[15rem] text-indigo/70 sm:block"><SystemSketch /></div>
+      <div class="max-w-[17rem] text-indigo/60 lg:max-w-none"><SystemSketch /></div>
     </div>
-    <p class="mt-10 font-sans text-[0.9375rem] text-stone">Algunos que ya hice, cada uno con una herramienta distinta</p>
-    <ul class="mt-3 border-b border-rule">
-      {proof.map((p) => (
-        <li class="grid gap-x-8 gap-y-1 border-t border-rule py-4 transition-[padding] duration-300 hover:pl-2 md:grid-cols-2">
-          <span>{p.what}</span>
-          <span class="font-sans text-[0.9375rem] text-stone md:text-right">{p.how}</span>
-        </li>
-      ))}
-    </ul>
-    <div class="mt-8"><Button href={whatsappUrl('Hola Joel, me interesa un sistema a medida para mi negocio.')} external>Contame tu idea</Button></div>
   </article>
 
-  <p class="mt-16 font-sans text-[0.9375rem] text-stone">Y también</p>
-  <div class="mt-3 border-b border-rule">
-    {rest.map((s, i) => (
-      <article data-reveal style={`--i:${i}`} class="row-sweep relative grid gap-x-10 gap-y-3 border-t border-rule py-9 md:grid-cols-9">
-        <h3 class="text-[1.75rem] leading-tight transition-transform duration-500 md:col-span-3">{s.title}</h3>
-        <p class="text-[1.3125rem] leading-snug md:col-span-3">{s.promise}</p>
-        <p class="text-[1.0625rem] leading-relaxed text-stone md:col-span-3">{s.detail}</p>
+  <div data-reveal class="mt-12 grid gap-px bg-rule sm:grid-cols-2">
+    {rest.map((s) => (
+      <article class="bg-linen py-7 sm:px-6 sm:[&:nth-child(odd)]:pl-0">
+        <h3 class="text-[1.5rem] leading-tight">{s.title}</h3>
+        <p class="mt-2 text-[1.125rem] leading-snug">{s.promise}</p>
+        <p class="mt-2 font-sans text-[0.9375rem] text-stone">{s.detail}</p>
       </article>
     ))}
   </div>
-  <div class="mt-10"><Button href={whatsappUrl('Hola Joel, quiero consultarte por un servicio.')} external variant="link">Consultar por un servicio</Button></div>
 </Section>
